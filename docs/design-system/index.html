@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>디자인 시스템 · v2</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--text);background:var(--bg);font-size:var(--fs-body);line-height:var(--lh-body)}
+a{color:var(--text-brand)}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.top{background:linear-gradient(180deg,#f5fbff,var(--bg-brand));padding:var(--sp-9) 0 var(--sp-8)}
+.top small{font-size:var(--fs-caption);letter-spacing:var(--ls-wide);color:var(--text-brand);font-weight:var(--fw-bold)}
+.top h1{font-size:var(--fs-display);font-weight:var(--fw-light);letter-spacing:var(--ls-tight);line-height:var(--lh-tight);margin:var(--sp-3) 0}
+.top h1 b{font-weight:var(--fw-black)}
+.top p{color:var(--text-muted);max-width:560px}
+nav.toc{position:sticky;top:0;z-index:var(--z-header);background:var(--glass);backdrop-filter:blur(var(--blur-glass));border-bottom:1px solid var(--border)}
+nav.toc .wrap{display:flex;gap:var(--sp-5);overflow-x:auto;padding-block:var(--sp-3);font-size:var(--fs-small);font-weight:var(--fw-medium)}
+nav.toc a{color:var(--text);text-decoration:none;white-space:nowrap}
+section{padding:var(--sp-8) 0;border-bottom:1px solid var(--border)}
+h2.s{font-size:var(--fs-h2);font-weight:var(--fw-bold);margin-bottom:var(--sp-2)}
+.desc{color:var(--text-muted);margin-bottom:var(--sp-6);font-size:var(--fs-small)}
+h3.sub{font-size:var(--fs-h4);margin:var(--sp-6) 0 var(--sp-4)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-3)}
+.sw div{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;font-size:var(--fs-caption)}
+.sw i{display:block;height:72px}
+.sw p{padding:var(--sp-2) var(--sp-3);line-height:1.5}
+.sw p b{display:block;font-size:var(--fs-small)}
+.sw p em{font-style:normal;color:var(--text-muted)}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:var(--r-full);margin-top:2px}
+.ok{background:#e3f4ec;color:var(--success)}.no{background:#fbe9e9;color:var(--error)}
+.type > div{display:grid;grid-template-columns:140px 1fr;gap:var(--sp-4);align-items:baseline;padding:var(--sp-3) 0;border-bottom:1px dashed var(--border)}
+.type code{font-size:var(--fs-caption);color:var(--text-muted)}
+.bars > div{display:grid;grid-template-columns:80px 1fr;gap:var(--sp-3);align-items:center;font-size:var(--fs-caption);color:var(--text-muted);margin-bottom:var(--sp-2)}
+.bars i{display:block;height:14px;background:var(--blue-300);border-radius:3px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-5)}
+.demo{border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);display:grid;gap:var(--sp-4);align-content:start}
+.demo > b{font-size:var(--fs-small)}
+.row{display:flex;gap:var(--sp-3);flex-wrap:wrap;align-items:center}
+/* components */
+.btn{display:inline-flex;align-items:center;gap:var(--sp-2);height:48px;padding:0 var(--sp-5);border-radius:var(--r-full);font:inherit;font-weight:var(--fw-medium);font-size:var(--fs-small);border:1.5px solid transparent;cursor:pointer;transition:background var(--dur-base) var(--ease-out),gap var(--dur-base) var(--ease-out);text-decoration:none}
+.btn:focus-visible,.inp:focus-visible,.tab:focus-visible,.acc button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btn-primary{background:var(--blue-800);color:#fff}.btn-primary:hover{background:var(--action);gap:var(--sp-3)}
+.btn-brand{background:var(--action);color:#fff}.btn-brand:hover{background:var(--action-hover)}
+.btn-line{background:transparent;color:var(--text);border-color:var(--text)}.btn-line:hover{background:var(--bg-brand)}
+.btn-ghost{background:transparent;color:var(--text-brand);padding:0 var(--sp-2)}.btn-ghost:hover{text-decoration:underline}
+.btn:disabled{background:var(--gray-100);color:var(--gray-400);border-color:transparent;cursor:not-allowed}
+.btn-sm{height:36px;padding:0 var(--sp-4);font-size:var(--fs-caption)}
+.field{display:grid;gap:6px;font-size:var(--fs-small)}
+.field label{font-weight:var(--fw-medium)}.field label em{color:var(--error);font-style:normal}
+.inp{height:48px;border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:0 var(--sp-4);font:inherit;font-size:var(--fs-body);color:var(--text);background:#fff;width:100%}
+.inp:focus{border-color:var(--action)}
+.inp.err{border-color:var(--error)}
+.msg{font-size:var(--fs-caption);color:var(--error)}
+.hint{font-size:var(--fs-caption);color:var(--text-muted)}
+.chk{display:flex;gap:var(--sp-2);align-items:center;font-size:var(--fs-small)}
+.chk input{width:20px;height:20px;accent-color:var(--action)}
+.tabs-pill{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.tab{height:40px;padding:0 var(--sp-4);border-radius:var(--r-full);border:1px solid var(--border-strong);background:#fff;font:inherit;font-size:var(--fs-small);cursor:pointer;color:var(--text)}
+.tab[aria-selected=true]{background:var(--blue-800);color:#fff;border-color:var(--blue-800)}
+.tabs-line{display:flex;border-bottom:1px solid var(--border)}
+.tabs-line .tab{border:0;border-radius:0;background:none;height:48px;color:var(--text-muted);border-bottom:3px solid transparent}
+.tabs-line .tab[aria-selected=true]{color:var(--text);font-weight:var(--fw-bold);border-bottom-color:var(--action);background:none}
+.acc{border-top:2px solid var(--text)}
+.acc > div{border-bottom:1px solid var(--border)}
+.acc button{width:100%;display:flex;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-4) var(--sp-1);background:none;border:0;font:inherit;font-weight:var(--fw-bold);text-align:left;cursor:pointer;color:var(--text)}
+.acc button span{color:var(--text-brand)}
+.acc .panel{padding:0 var(--sp-4) var(--sp-4);color:var(--text-muted);font-size:var(--fs-small)}
+.acc .panel[hidden]{display:none}
+.card-glass{background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:var(--r-xl);padding:var(--sp-6);box-shadow:var(--sh-md);transition:transform var(--dur-slow) var(--ease-out),box-shadow var(--dur-slow) var(--ease-out)}
+.card-glass:hover{transform:translateY(-8px);box-shadow:var(--sh-lg)}
+.card-glass small{font-size:var(--fs-caption);letter-spacing:var(--ls-wide);color:var(--text-brand);font-weight:var(--fw-bold)}
+.card-news .thumb{aspect-ratio:16/10;border-radius:var(--r-md);background:linear-gradient(135deg,var(--blue-100),var(--blue-300))}
+.card-news time{display:block;font-size:var(--fs-caption);color:var(--text-muted);margin-top:var(--sp-3)}
+.card-news h4{font-size:var(--fs-lead);margin-top:var(--sp-1);line-height:var(--lh-snug)}
+.pager{display:flex;gap:var(--sp-1)}
+.pager a{width:36px;height:36px;display:grid;place-items:center;border-radius:var(--r-sm);text-decoration:none;color:var(--text);font-size:var(--fs-small)}
+.pager a[aria-current]{background:var(--blue-800);color:#fff}
+.pager a:hover:not([aria-current]){background:var(--bg-brand)}
+.chip{display:inline-flex;height:28px;align-items:center;padding:0 var(--sp-3);border-radius:var(--r-full);background:var(--bg-brand);color:var(--blue-700);font-size:var(--fs-caption);font-weight:var(--fw-medium)}
+.crumb{font-size:var(--fs-caption);color:var(--text-muted)}
+.modal-demo{background:var(--dim);border-radius:var(--r-lg);padding:var(--sp-6);display:grid;place-items:center}
+.modal-demo .m{background:#fff;border-radius:var(--r-lg);padding:var(--sp-6);text-align:center;display:grid;gap:var(--sp-3);max-width:360px;box-shadow:var(--sh-lg)}
+.dark{background:var(--bg-inverse);color:var(--text-inverse);border-radius:var(--r-lg);padding:var(--sp-6);display:flex;justify-content:space-around;text-align:center;flex-wrap:wrap;gap:var(--sp-5)}
+.dark strong{display:block;font-size:var(--fs-h1);font-weight:var(--fw-black);color:var(--blue-300)}
+.dark span{font-size:var(--fs-small);opacity:.85}
+@media(max-width:768px){.grid3{grid-template-columns:1fr}.type > div{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <small>HITEJINRO v2 · DESIGN SYSTEM</small>
+  <h1>Fresh &amp; <b>Clear</b></h1>
+  <p>컨셉 A 기반 디자인 토큰과 컴포넌트. 모든 값은 <code>tokens.css</code>에서 관리하고, 컴포넌트는 역할(Role) 토큰만 사용해요.</p>
+</div></header>
+<nav class="toc" aria-label="목차"><div class="wrap"><a href="#color">컬러</a><a href="#type">타이포</a><a href="#space">간격·레이아웃</a><a href="#shape">형태·모션</a><a href="#comp">컴포넌트</a></div></nav>
+
+<main>
+<section id="color"><div class="wrap">
+  <h2 class="s">컬러</h2>
+  <p class="desc">흰 배경 기준 대비값. <span class="tag ok">텍스트 OK</span>는 4.5:1 이상, <span class="tag no">장식 전용</span>은 텍스트에 쓰지 않아요. v1 대표색 #0096d6은 대비가 3.3:1이라 장식 전용으로 내리고, 텍스트·버튼은 600 단계를 써요.</p>
+  <h3 class="sub">Primary · Blue</h3>
+  <div class="sw" id="blue"></div>
+  <h3 class="sub">Neutral · Semantic</h3>
+  <div class="sw" id="neutral"></div>
+</div></section>
+
+<section id="type"><div class="wrap">
+  <h2 class="s">타이포그래피</h2>
+  <p class="desc">Pretendard 1종(한·영 공통). v1의 3종 혼용(Noto Sans KR · Song Myung · Stylish)과 11단계 px 스케일을 9단계 rem 스케일로 정리. 제목은 큰 사이즈일수록 화면 폭에 따라 유동적으로 변해요.</p>
+  <div class="type">
+    <div><code>display · 40→84 · 300/900</code><span style="font-size:var(--fs-display);font-weight:300;letter-spacing:var(--ls-tight);line-height:1.1">가장 맑은 <b style="font-weight:900">순간</b></span></div>
+    <div><code>h1 · 32→48 · 700</code><span style="font-size:var(--fs-h1);font-weight:700;line-height:1.2">한 잔에 담다</span></div>
+    <div><code>h2 · 26→32 · 700</code><span style="font-size:var(--fs-h2);font-weight:700">우리의 대표 브랜드</span></div>
+    <div><code>h3 · 24 · 700</code><span style="font-size:var(--fs-h3);font-weight:700">참이슬 fresh</span></div>
+    <div><code>h4 · 20 · 700</code><span style="font-size:var(--fs-h4);font-weight:700">생산 공정</span></div>
+    <div><code>lead · 18 · 400</code><span style="font-size:var(--fs-lead);color:var(--text-muted)">100년의 기술로 오늘의 청량함을 빚습니다.</span></div>
+    <div><code>body · 16 · 400 · 1.7</code><span>대나무 활성숯으로 걸러낸 깨끗함. The quick brown fox jumps over.</span></div>
+    <div><code>small · 14</code><span style="font-size:var(--fs-small)">2026.12.15 · 보도자료</span></div>
+    <div><code>caption · 12 · wide</code><span style="font-size:var(--fs-caption);letter-spacing:var(--ls-wide);font-weight:700;color:var(--text-brand)">FRESH · CLEAR · PURE</span></div>
+  </div>
+</div></section>
+
+<section id="space"><div class="wrap">
+  <h2 class="s">간격 · 레이아웃</h2>
+  <p class="desc">4px 기반 10단계. 컨테이너 1200px, 좌우 여백 16 / 24 / 40px. 브레이크포인트는 모바일 우선 4단계(640 · 768 · 1024 · 1280) — v1의 7개 max-width를 정리.</p>
+  <div class="bars" id="bars"></div>
+</div></section>
+
+<section id="shape"><div class="wrap">
+  <h2 class="s">형태 · 모션</h2>
+  <p class="desc">라운드 5단계, 블루 톤 그림자 3단계, 글래스(blur 14px). 모션은 150 / 300 / 600ms + ease-out. 사용자가 모션 줄이기를 켜면 0ms.</p>
+  <div class="grid3">
+    <div class="demo" style="border-radius:var(--r-sm);box-shadow:var(--sh-sm)"><b>r-sm 8 · sh-sm</b><span class="hint">입력창, 페이지네이션</span></div>
+    <div class="demo" style="border-radius:var(--r-lg);box-shadow:var(--sh-md)"><b>r-lg 20 · sh-md</b><span class="hint">모달, 패널</span></div>
+    <div class="demo" style="border-radius:var(--r-xl);box-shadow:var(--sh-lg)"><b>r-xl 28 · sh-lg</b><span class="hint">글래스 카드 호버</span></div>
+  </div>
+</div></section>
+
+<section id="comp"><div class="wrap">
+  <h2 class="s">컴포넌트</h2>
+  <p class="desc">와이어프레임(T1~T7)에서 뽑은 공통 컴포넌트. 모두 키보드 포커스 링(3px)을 가져요 — Tab 키로 확인해 보세요.</p>
+  <div class="grid3">
+    <div class="demo"><b>Button</b>
+      <div class="row"><button class="btn btn-primary">제품 보러가기 →</button></div>
+      <div class="row"><button class="btn btn-brand">문의 등록</button><button class="btn btn-line">취소</button></div>
+      <div class="row"><button class="btn btn-ghost">전체보기 →</button><button class="btn btn-sm btn-line">Small</button><button class="btn" disabled>비활성</button></div>
+    </div>
+    <div class="demo"><b>Form</b>
+      <div class="field"><label for="n">이름 <em>*</em></label><input id="n" class="inp" placeholder="홍길동"></div>
+      <div class="field"><label for="e">이메일 <em>*</em></label><input id="e" class="inp err" value="abc@" aria-invalid="true" aria-describedby="em"><span class="msg" id="em">올바른 이메일 형식이 아닙니다</span></div>
+      <label class="chk"><input type="checkbox"> 개인정보 수집·이용에 동의합니다</label>
+    </div>
+    <div class="demo"><b>Tabs</b>
+      <span class="hint">Pill — 필터·카테고리</span>
+      <div class="tabs-pill" role="tablist"><button class="tab" role="tab" aria-selected="true">BEST 5</button><button class="tab" role="tab" aria-selected="false">제품</button><button class="tab" role="tab" aria-selected="false">채용</button></div>
+      <span class="hint">Line — LNB·브랜드 탭</span>
+      <div class="tabs-line" role="tablist"><button class="tab" role="tab" aria-selected="true">제품 정보</button><button class="tab" role="tab" aria-selected="false">TV CF</button><button class="tab" role="tab" aria-selected="false">PRINT</button></div>
+    </div>
+    <div class="demo"><b>Accordion (FAQ)</b>
+      <div class="acc" id="acc">
+        <div><button aria-expanded="true">공장 견학은 어떻게 신청하나요? <span>−</span></button><div class="panel">견학신청 페이지에서 원하는 공장과 날짜를 선택해 신청할 수 있어요.</div></div>
+        <div><button aria-expanded="false">채용 일정은 어디서 보나요? <span>+</span></button><div class="panel" hidden>인재채용 &gt; 채용절차에서 확인할 수 있어요.</div></div>
+      </div>
+    </div>
+    <div class="demo"><b>Card · Glass</b>
+      <div class="card-glass" style="background:linear-gradient(180deg,#fff,var(--bg-brand))"><small>ESG</small><h4 style="font-size:var(--fs-h3);margin:var(--sp-2) 0">지속가능경영</h4><p class="hint" style="font-size:var(--fs-small)">환경과 사람, 사회와 함께 성장합니다.</p></div>
+    </div>
+    <div class="demo"><b>Card · News + Chip</b>
+      <article class="card-news"><div class="thumb"></div><time datetime="2026-12-15">2026.12.15</time><h4>하이트진로, 신제품 출시 소식</h4></article>
+      <div class="row"><span class="chip">보도자료</span><span class="chip">공지</span></div>
+    </div>
+    <div class="demo"><b>Pagination · Breadcrumb</b>
+      <nav class="pager" aria-label="페이지"><a href="#">‹</a><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#">›</a></nav>
+      <nav class="crumb" aria-label="현재 위치">HOME › 소식 › 뉴스</nav>
+    </div>
+    <div class="demo"><b>Modal (연령 확인)</b>
+      <div class="modal-demo"><div class="m"><b>만 19세 이상이신가요?</b><span class="hint">주류 정보는 성인만 볼 수 있어요.</span><div class="row" style="justify-content:center"><button class="btn btn-sm btn-primary">네</button><button class="btn btn-sm btn-line">아니요</button></div></div></div>
+    </div>
+    <div class="demo"><b>Section · Dark</b>
+      <div class="dark"><div><strong>100</strong><span>년의 역사</span></div><div><strong>1위</strong><span>국내 주류</span></div></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<script>
+const blue=[['50','#eaf6ff','ice 배경',0],['100','#d6efff','',0],['200','#a8dbfb','',0],['300','#7cc8f5','sky · 다크 위 강조',0],['400','#3aa8ea','',0],['500','#0096d6','v1 대표색',3.32],['600','#0078c8','브랜드 · 버튼 · 링크',4.65],['700','#006bb3','호버',5.59],['800','#0a3d6b','딥 블루',11.1],['900','#0d2236','본문',16.16]];
+const neu=[['gray-50','#f5f8fb','서브 배경',0],['gray-200','#dde4eb','구분선',0],['gray-300','#c3ccd6','입력 테두리',0],['gray-400','#8a96a3','비활성',3.01],['gray-600','#5b7186','보조 텍스트',5.06],['success','#167a4f','',5.34],['warning','#9a5b00','',5.43],['error','#c62f2f','',5.46]];
+const sw=(id,a)=>document.getElementById(id).innerHTML=a.map(([n,h,d,c])=>`<div><i style="background:${h}"></i><p><b>${n}</b>${h}${d?`<em> · ${d}</em>`:''}<br>${c?`<span class="tag ${c>=4.5?'ok':'no'}">${c>=4.5?'텍스트 OK':'장식 전용'} ${c}:1</span>`:''}</p></div>`).join('');
+sw('blue',blue);sw('neutral',neu);
+document.getElementById('bars').innerHTML=[4,8,12,16,24,32,48,64,96,128].map((v,i)=>`<div><span>sp-${i+1} · ${v}</span><i style="width:${v*2}px;max-width:100%"></i></div>`).join('');
+document.querySelectorAll('#acc button').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);b.nextElementSibling.hidden=o;b.querySelector('span').textContent=o?'+':'−';});
+document.querySelectorAll('[role=tablist]').forEach(l=>l.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{l.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));}));
+</script>
+</body>
+</html>

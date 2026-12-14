@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>와이어프레임 · 메인</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f3;--frame:#fff;--box:#e3e6ea;--box2:#d0d5db;--line:#b9c0c8;--ink:#2b3138;--sub:#6c7580;--note:#ff5a5f;--accent:#0078c8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.toolbar{position:sticky;top:0;z-index:50;display:flex;gap:8px;align-items:center;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.toolbar h1{font-size:15px;margin-right:auto}
+.toolbar button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}
+.toolbar button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding:24px;align-items:start}
+.stage{display:flex;justify-content:center}
+.frame{position:relative;width:1280px;max-width:100%;background:var(--frame);border:1px solid var(--line);border-radius:12px;overflow:hidden;container-type:inline-size;transition:width .3s}
+.frame.mobile{width:390px}
+.notes{position:sticky;top:76px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;max-height:calc(100vh - 100px);overflow:auto}
+.notes h2{font-size:15px;margin-bottom:12px}
+.notes ol{list-style:none;display:grid;gap:14px}
+.notes li{display:grid;grid-template-columns:24px 1fr;gap:10px;line-height:1.55;font-size:13px;color:var(--sub)}
+.notes li b{color:var(--ink);display:block;font-size:13.5px}
+.notes .ref{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.6}
+.n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--note);color:#fff;font-size:12px;font-weight:700;flex:none}
+.sec{position:relative;padding:56px 6cqw;border-bottom:1px dashed var(--line)}
+.sec > .n{position:absolute;top:12px;left:12px}
+.label{font-size:11px;letter-spacing:.15em;color:var(--sub);font-weight:700;margin-bottom:16px;text-transform:uppercase}
+.box{background:var(--box);border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--sub);font-size:12px;text-align:center;padding:8px}
+.x{background:linear-gradient(to top right,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px)),linear-gradient(to top left,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px)),var(--box)}
+.t{height:10px;background:var(--box2);border-radius:4px}
+.h{height:22px;background:var(--box2);border-radius:6px}
+.btn{display:inline-block;padding:10px 18px;border:1.5px solid var(--ink);border-radius:999px;font-size:12px;font-weight:700}
+.btn.fill{background:var(--ink);color:#fff}
+.row{display:flex;gap:12px;align-items:center}
+/* header */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 6cqw;border-bottom:1px solid var(--line);background:#f8f9fb;position:relative}
+.hd .logo{width:120px;height:28px}
+.gnb{display:flex;gap:28px;font-weight:500;font-size:13px}
+.util{display:flex;gap:10px;align-items:center;font-size:12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff}
+.burger{display:none;width:26px;height:18px;border-block:3px solid var(--ink);position:relative}
+.burger::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:var(--ink);transform:translateY(-50%)}
+.hd > .n{position:absolute;top:4px;left:4px}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:600px;background:#f4f7fa}
+.hero .copy{display:grid;gap:14px}
+.hero .visual{height:460px}
+.thumbs{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.thumbs span{width:44px;height:56px;border:1px solid var(--line);border-radius:8px;background:var(--box)}
+.thumbs span:first-child{border:2px solid var(--ink)}
+/* hot click */
+.bento{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:16px}
+.bento .big{grid-row:span 2}
+/* sns */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sns .img{aspect-ratio:1}
+.ft{display:grid;grid-template-columns:2fr 1fr;gap:24px;padding:40px 6cqw;background:#e9ecef;position:relative}
+.ft > .n{position:absolute;top:12px;left:12px}
+.v1link{font-size:12px;text-decoration:underline;color:var(--accent)}
+/* age gate */
+.gate{position:absolute;inset:0;z-index:20;background:rgba(43,49,56,.55);display:grid;place-items:center;padding:20px}
+.gate[hidden]{display:none}
+.gate .modal{position:relative;background:#fff;border-radius:16px;padding:36px;width:min(420px,100%);display:grid;gap:14px;text-align:center;justify-items:center}
+.gate .modal > .n{position:absolute;top:10px;left:10px}
+/* mobile */
+@container (max-width:600px){
+  .gnb,.util .pc{display:none}
+  .burger{display:block}
+  .hero{grid-template-columns:1fr;min-height:auto;text-align:center}
+  .hero .copy{justify-items:center}
+  .hero .visual{height:280px;order:-1}
+  .thumbs{justify-content:center}
+  .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .bento .big{grid-column:span 2;grid-row:auto;height:220px}
+  .bento > :not(.big){height:150px}
+  .g4{grid-template-columns:1fr 1fr}
+  .ft{grid-template-columns:1fr}
+}
+@media(max-width:1100px){.layout{grid-template-columns:1fr}.notes{position:static;max-height:none}}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <h1>하이트진로 v2 · 메인 와이어프레임 <small style="color:var(--sub);font-weight:400">(간소화 · 컨셉 A 청량)</small></h1>
+  <button id="gateBtn" aria-pressed="false">연령 확인 보기</button>
+  <button id="pc" aria-pressed="true">PC 1280</button>
+  <button id="mo" aria-pressed="false">Mobile 390</button>
+</div>
+
+<div class="layout">
+<div class="stage"><div class="frame" id="frame">
+
+  <div class="gate" id="gate" hidden>
+    <div class="modal"><span class="n">0</span>
+      <div class="box" style="width:110px;height:26px">LOGO</div>
+      <div class="h" style="width:80%"></div>
+      <div class="t" style="width:90%"></div>
+      <div class="row" style="margin-top:8px"><span class="btn fill">네, 만 19세 이상입니다</span><span class="btn">아니요</span></div>
+    </div>
+  </div>
+
+  <header class="hd"><span class="n">1</span>
+    <div class="box logo">LOGO</div>
+    <nav class="gnb"><span>회사소개</span><span>브랜드</span><span>소식</span><span>ESG</span><span>인재채용</span><span>고객센터</span></nav>
+    <div class="util"><span class="pc">🔍</span><span class="chip pc">KO | EN</span><span class="burger" aria-label="메뉴"></span></div>
+  </header>
+
+  <section class="sec hero"><span class="n">2</span>
+    <div class="copy">
+      <div class="label">Brand · 참이슬 fresh</div>
+      <div class="h" style="width:85%;height:46px"></div>
+      <div class="t" style="width:75%"></div><div class="t" style="width:55%"></div>
+      <div class="row" style="margin-top:12px"><span class="btn fill">브랜드 보기 →</span></div>
+      <div class="thumbs" aria-label="브랜드 선택"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="box x visual">제품 비주얼 (브랜드별 전환)</div>
+  </section>
+
+  <section class="sec"><span class="n">3</span>
+    <div class="label">Hot Click</div>
+    <div class="bento">
+      <div class="box x big">메인 캠페인 · 광고 영상</div>
+      <div class="box x">신제품</div>
+      <div class="box x">보도자료</div>
+      <div class="box x">ESG · 사회공헌</div>
+      <div class="box x">채용</div>
+    </div>
+  </section>
+
+  <section class="sec sns"><span class="n">4</span>
+    <div class="row" style="justify-content:space-between;margin-bottom:20px"><div class="label" style="margin:0">Social</div><span style="font-size:12px">Instagram · YouTube · Blog</span></div>
+    <div class="g4"><div class="box x img">post</div><div class="box x img">post</div><div class="box x img">post</div><div class="box x img">post</div></div>
+  </section>
+
+  <footer class="ft"><span class="n">5</span>
+    <div style="display:grid;gap:10px"><div class="box" style="width:110px;height:26px">LOGO</div><div class="t" style="width:70%"></div><div class="t" style="width:55%"></div><div class="row" style="font-size:12px;gap:16px;margin-top:6px;flex-wrap:wrap"><b>개인정보처리방침</b><span>이메일무단수집거부</span><a class="v1link">v1(이전 버전) 보기</a></div></div>
+    <div style="display:grid;gap:10px;align-content:start"><div class="box" style="height:36px">패밀리사이트 ▾</div><div class="box" style="height:36px">SNS ▾</div></div>
+  </footer>
+</div></div>
+
+<aside class="notes">
+  <h2>화면 설명</h2>
+  <ol>
+    <li><span class="n">0</span><div><b>연령 확인</b>첫 방문 시 만 19세 이상 확인 모달(주류 사이트 필수). 확인하면 기억해서 다시 묻지 않음. 상단 "연령 확인 보기" 버튼으로 미리보기</div></li>
+    <li><span class="n">1</span><div><b>헤더</b>로고 · GNB 6개 · 검색 · KO/EN. 호버하면 메가메뉴. 모바일은 햄버거 → 전체화면 메뉴</div></li>
+    <li><span class="n">2</span><div><b>브랜드 히어로</b>실제 사이트의 "브랜드 이미지 목록"을 히어로로 합침. 썸네일을 누르면 브랜드 비주얼·카피 전환, 자동 재생 + 일시정지</div></li>
+    <li><span class="n">3</span><div><b>HOT CLICK</b>실제 사이트의 9개 배너를 5개로 줄인 벤토 그리드. 캠페인·신제품·보도자료·ESG·채용 (정적 데이터로 교체 쉬움)</div></li>
+    <li><span class="n">4</span><div><b>SNS</b>게시물 4개 (실제 사이트 9개에서 축소)</div></li>
+    <li><span class="n">5</span><div><b>푸터</b>회사 정보, 정책 링크, v1 보기, 패밀리사이트·SNS 셀렉트</div></li>
+  </ol>
+  <p class="ref"><b>참고:</b> 실제 hitejinro.com 메인은 헤더 → 브랜드 목록 → HOT CLICK → SNS → 푸터 + 연령 확인 구조. 이 흐름을 따르고, 이전 시안의 수치·기업 카드·별도 뉴스 섹션은 뺐어요.</p>
+</aside>
+</div>
+
+<script>
+const f=document.getElementById('frame'),pc=document.getElementById('pc'),mo=document.getElementById('mo'),g=document.getElementById('gate'),gb=document.getElementById('gateBtn');
+function set(m){f.classList.toggle('mobile',m);pc.setAttribute('aria-pressed',!m);mo.setAttribute('aria-pressed',m);}
+pc.onclick=()=>set(false);mo.onclick=()=>set(true);
+gb.onclick=()=>{g.hidden=!g.hidden;gb.setAttribute('aria-pressed',!g.hidden);};
+g.onclick=()=>{g.hidden=true;gb.setAttribute('aria-pressed','false');};
+</script>
+</body>
+</html>

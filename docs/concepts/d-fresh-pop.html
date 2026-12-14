@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 D · Fresh + Pop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="switcher.css">
+<style>
+:root{
+  /* Fresh (기업 영역 베이스) */
+  --ice:#eaf6ff;--sky:#7cc8f5;--blue:#0078c8;--deep:#0a3d6b;--text:#0d2236;--sub:#5b7186;
+  /* Pop (브랜드 영역 포인트) */
+  --jinro:#2f8fe0;--terra:#1f7a3a;--chamisul:#38b98a;--yellow:#ffd83d;--ink:#0d2236;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--text);background:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.pop{font-family:'Black Han Sans',sans-serif;font-weight:400}
+
+/* Header — Fresh */
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:20px 5vw;backdrop-filter:blur(14px);background:rgba(255,255,255,.45);border-bottom:1px solid rgba(255,255,255,.7)}
+.logo{font-weight:900;letter-spacing:.12em;color:var(--deep)}
+nav{display:flex;gap:36px;font-size:15px;font-weight:500}
+nav a{position:relative;padding:4px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--blue);transform:scaleX(0);transition:transform .3s}
+nav a:hover::after{transform:scaleX(1)}
+
+/* Hero — Fresh + pop 하이라이트 */
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:120px 8vw 60px;background:radial-gradient(1200px 600px at 75% 40%,#d6efff 0%,transparent 60%),linear-gradient(180deg,#f5fbff 0%,var(--ice) 100%);overflow:hidden}
+.eyebrow{font-size:13px;letter-spacing:.3em;color:var(--blue);font-weight:700}
+h1{font-size:clamp(40px,6vw,84px);line-height:1.15;font-weight:300;margin:20px 0 24px;letter-spacing:-.02em}
+h1 .pop{display:inline-block;font-size:1.05em;color:var(--deep);background:var(--yellow);padding:0 .18em;border-radius:.18em;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--deep)}
+.lead{font-size:18px;line-height:1.7;color:var(--sub);max-width:460px}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:40px;padding:16px 30px;border-radius:999px;background:var(--deep);color:#fff;font-weight:500;transition:.3s}
+.cta:hover{background:var(--blue);gap:16px}
+.visual{position:relative;display:flex;justify-content:center}
+.orb{position:absolute;width:min(520px,80vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,rgba(255,255,255,.2) 40%,rgba(124,200,245,.35) 100%);box-shadow:inset -20px -30px 80px rgba(0,120,200,.15),0 40px 80px rgba(0,120,200,.12)}
+.visual img{position:relative;height:min(68vh,560px);filter:drop-shadow(0 30px 40px rgba(10,61,107,.25));animation:float 6s ease-in-out infinite}
+.visual .sticker{position:absolute;top:12%;right:12%;z-index:2}
+.bubble{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.8);animation:rise linear infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes rise{to{transform:translateY(-110vh);opacity:0}}
+
+/* Sticker — Pop 공통 */
+.sticker{background:var(--yellow);border:3px solid var(--ink);border-radius:50%;width:88px;height:88px;display:grid;place-items:center;text-align:center;font-weight:900;font-size:13px;line-height:1.25;transform:rotate(12deg);box-shadow:3px 3px 0 var(--ink)}
+
+/* Marquee — Pop, Fresh 컬러 */
+.marquee{overflow:hidden;background:var(--deep);color:var(--sky);padding:18px 0}
+.marquee div{display:flex;gap:48px;width:max-content;animation:slide 22s linear infinite;font-family:'Black Han Sans',sans-serif;font-size:30px;white-space:nowrap}
+.marquee i{font-style:normal;color:var(--yellow)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* Brands — Pop 영역 */
+.brands{padding:120px 5vw;background:#fffaf0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(40px,6vw,76px);line-height:1;color:var(--ink)}
+.sec-head h2 em{font-style:normal;color:var(--blue)}
+.sec-head p{color:var(--sub);max-width:320px;line-height:1.7}
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.panel{position:relative;min-height:480px;border:3px solid var(--ink);border-radius:32px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;box-shadow:6px 6px 0 var(--ink);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.panel:hover{transform:translateY(-10px) rotate(-1.5deg)}
+.panel img{height:78%;object-fit:contain;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.panel:hover img{transform:scale(1.08) rotate(3deg)}
+.panel h3{position:absolute;top:22px;left:26px;font-size:44px;color:#fff;text-shadow:3px 3px 0 var(--ink)}
+.panel .sticker{position:absolute;top:24px;right:22px}
+.panel .go{position:absolute;bottom:20px;left:24px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px;opacity:0;transform:translateY(10px);transition:.3s}
+.panel:hover .go{opacity:1;transform:none}
+.p1{background:var(--jinro)}.p2{background:var(--terra)}.p3{background:var(--chamisul)}
+
+/* Corporate — Fresh 영역 */
+.corp{padding:120px 8vw;background:linear-gradient(180deg,#fff,var(--ice))}
+.corp h2{font-size:36px;font-weight:300;margin-bottom:48px}
+.corp h2 b{font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:rgba(255,255,255,.6);backdrop-filter:blur(10px);border:1px solid #fff;border-radius:28px;padding:36px;box-shadow:0 20px 50px rgba(10,61,107,.08);transition:.4s}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(10,61,107,.15)}
+.card small{font-size:12px;letter-spacing:.25em;color:var(--blue);font-weight:700}
+.card h3{font-size:24px;margin:12px 0 10px}
+.card p{color:var(--sub);font-size:14px;line-height:1.7}
+.card .arrow{display:inline-block;margin-top:20px;color:var(--blue);font-weight:700}
+
+/* Stats — Fresh 바탕 + Pop 숫자 */
+.stats{display:flex;justify-content:space-around;flex-wrap:wrap;gap:24px;padding:80px 8vw;background:var(--deep);color:#fff;text-align:center}
+.stats strong{display:block;font-family:'Black Han Sans',sans-serif;font-size:56px;color:var(--yellow)}
+.stats span{font-size:14px;opacity:.8}
+
+@media(max-width:900px){nav{display:none}.hero{grid-template-columns:1fr;text-align:center;padding-top:100px}.lead{margin:0 auto}.visual{margin-top:40px}.panels,.cards{grid-template-columns:1fr}.panel{min-height:400px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#">HITEJINRO</a>
+<nav><a href="#">회사소개</a><a href="#">제품소개</a><a href="#">지속가능경영</a><a href="#">고객센터</a><a href="#">인재채용</a></nav></header>
+
+<section class="hero" id="hero">
+  <div>
+    <p class="eyebrow">FRESH · CLEAR · FUN</p>
+    <h1>가장 맑은 순간,<br><span class="pop">같이 즐겨요!</span></h1>
+    <p class="lead">100년의 기술로 빚은 깨끗함에 오늘의 즐거움을 더합니다.</p>
+    <a class="cta" href="#">브랜드 보러가기 <span>→</span></a>
+  </div>
+  <div class="visual">
+    <div class="orb"></div>
+    <span class="sticker">깨끗<br>그 자체!</span>
+    <img src="../../public/images/brand_3.png" alt="참이슬 fresh 병과 잔">
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>TERRA <i>✦</i> 참이슬 <i>✦</i> 진로 <i>✦</i> 켈리 <i>✦</i> 일품진로 <i>✦</i></span>
+  <span>TERRA <i>✦</i> 참이슬 <i>✦</i> 진로 <i>✦</i> 켈리 <i>✦</i> 일품진로 <i>✦</i></span>
+</div></div>
+
+<section class="brands">
+  <div class="sec-head">
+    <h2 class="pop">오늘, <em>뭐 마실래?</em></h2>
+    <p>브랜드 영역은 각 제품의 시그니처 컬러와 위트 있는 인터랙션으로 개성을 살렸어요.</p>
+  </div>
+  <div class="panels">
+    <a class="panel p1" href="#"><h3 class="pop">진로</h3><span class="sticker">두꺼비<br>등장!</span><img src="../../public/images/brand_1.png" alt="진로"><span class="go">자세히 보기 →</span></a>
+    <a class="panel p2" href="#"><h3 class="pop">테라</h3><span class="sticker">청정<br>라거</span><img src="../../public/images/brand_2.png" alt="테라"><span class="go">자세히 보기 →</span></a>
+    <a class="panel p3" href="#"><h3 class="pop">참이슬</h3><span class="sticker">깨끗<br>그 자체</span><img src="../../public/images/brand_3.png" alt="참이슬"><span class="go">자세히 보기 →</span></a>
+  </div>
+</section>
+
+<section class="corp">
+  <h2>함께 만드는 <b>깨끗한 내일</b></h2>
+  <div class="cards">
+    <a class="card" href="#"><small>COMPANY</small><h3>회사소개</h3><p>국민기업에서 세계기업으로, 하이트진로의 이야기.</p><span class="arrow">→</span></a>
+    <a class="card" href="#"><small>ESG</small><h3>지속가능경영</h3><p>환경과 사람, 사회와 함께 성장합니다.</p><span class="arrow">→</span></a>
+    <a class="card" href="#"><small>CAREERS</small><h3>인재채용</h3><p>다음 백년을 함께 만들어갈 사람을 기다립니다.</p><span class="arrow">→</span></a>
+  </div>
+</section>
+
+<section class="stats">
+  <div><strong>100</strong><span>년의 역사</span></div>
+  <div><strong>1위</strong><span>국내 주류업계</span></div>
+  <div><strong>80+</strong><span>개국 수출</span></div>
+</section>
+
+<script>
+const hero=document.getElementById('hero');
+for(let i=0;i<18;i++){const b=document.createElement('i');b.className='bubble';const s=6+Math.random()*22;Object.assign(b.style,{width:s+'px',height:s+'px',left:Math.random()*100+'%',animationDuration:8+Math.random()*10+'s',animationDelay:-Math.random()*15+'s'});hero.appendChild(b);}
+</script>
+<script src="switcher.js" data-current="d"></script>
+</body>
+</html>

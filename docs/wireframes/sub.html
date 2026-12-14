@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>와이어프레임 · 서브</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f3;--frame:#fff;--box:#e3e6ea;--box2:#d0d5db;--line:#b9c0c8;--ink:#2b3138;--sub:#6c7580;--note:#ff5a5f;--accent:#0078c8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.toolbar{position:sticky;top:0;z-index:50;display:flex;gap:8px;align-items:center;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.toolbar h1{font-size:15px;margin-right:auto}
+.toolbar button{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:8px;font:inherit;font-size:13px;cursor:pointer}
+.toolbar button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toolbar .sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding:24px;align-items:start}
+.stage{display:flex;justify-content:center}
+.frame{width:1280px;max-width:100%;background:var(--frame);border:1px solid var(--line);border-radius:12px;overflow:hidden;container-type:inline-size;transition:width .3s}
+.frame.mobile{width:390px}
+.notes{position:sticky;top:76px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;max-height:calc(100vh - 100px);overflow:auto}
+.notes h2{font-size:15px;margin-bottom:4px}
+.notes .ex{font-size:12px;color:var(--sub);margin-bottom:14px}
+.notes ol{list-style:none;display:grid;gap:14px}
+.notes li{display:grid;grid-template-columns:24px 1fr;gap:10px;line-height:1.55;font-size:13px;color:var(--sub)}
+.notes li b{color:var(--ink);display:block;font-size:13.5px}
+.notes .ref{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.6}
+.n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--note);color:#fff;font-size:12px;font-weight:700;flex:none}
+.box{background:var(--box);border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--sub);font-size:12px;text-align:center;padding:8px}
+.x{background:linear-gradient(to top right,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px)),linear-gradient(to top left,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px)),var(--box)}
+.t{height:10px;background:var(--box2);border-radius:4px}
+.h{height:22px;background:var(--box2);border-radius:6px}
+.btn{display:inline-block;padding:10px 18px;border:1.5px solid var(--ink);border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.btn.fill{background:var(--ink);color:#fff}
+.row{display:flex;gap:12px;align-items:center}
+.stack{display:grid;gap:10px}
+/* common chrome */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 6cqw;border-bottom:1px solid var(--line);background:#f8f9fb}
+.hd .logo{width:120px;height:28px}
+.gnb{display:flex;gap:28px;font-weight:500;font-size:13px}
+.gnb .on{text-decoration:underline;text-underline-offset:6px}
+.util{display:flex;gap:10px;align-items:center;font-size:12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff}
+.burger{display:none;width:26px;height:18px;border-block:3px solid var(--ink);position:relative}
+.burger::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:var(--ink);transform:translateY(-50%)}
+.sv{position:relative;padding:56px 6cqw 0;background:#f4f7fa;display:grid;gap:10px}
+.sv .crumb{font-size:12px;color:var(--sub)}
+.sv .title{width:220px;height:40px}
+.lnb{display:flex;gap:4px;margin-top:28px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.lnb span{padding:12px 18px;font-size:13px;white-space:nowrap;color:var(--sub)}
+.lnb span.on{color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.sv > .n,.body > .n,.blk > .n{position:absolute;top:10px;left:10px}
+.body{position:relative;padding:48px 6cqw 64px;display:grid;gap:40px}
+.blk{position:relative;padding-left:0}
+.blk > .n{left:-30px;top:0}
+.ft{padding:28px 6cqw;background:#e9ecef;font-size:12px;color:var(--sub)}
+/* T2 timeline */
+.era{display:flex;gap:8px;flex-wrap:wrap}
+.era span{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:12px}
+.era span:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tl{display:grid;grid-template-columns:200px 1fr;gap:32px;border-top:2px solid var(--ink);padding-top:28px}
+.tl .year{font-size:28px;font-weight:700}
+.tl ul{list-style:none;display:grid;gap:14px}
+.tl li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+.tl li i{font-style:normal;font-size:12px;color:var(--sub)}
+/* T3 list */
+.listbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.search{display:flex;gap:8px}
+.search .sel{width:90px;height:40px}.search .inp{width:240px;height:40px}
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.news .card{display:grid;gap:10px}.news .img{aspect-ratio:16/10}
+.pager{display:flex;gap:6px;justify-content:center}
+.pager span{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);font-size:12px}
+.pager span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* T4 detail */
+.dhero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.dhero .img{height:420px}
+.spec{display:grid;grid-template-columns:90px 1fr;border-top:2px solid var(--ink);font-size:12px}
+.spec > *{padding:12px 8px;border-bottom:1px solid var(--line)}
+.spec b{color:var(--sub);font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.steps .box{height:120px}
+.cf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cf .img{aspect-ratio:16/9}
+/* T5 form */
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.info .box{height:84px;place-items:start;align-content:center;text-align:left;padding:16px;gap:4px}
+.form{display:grid;gap:18px;max-width:760px}
+.f{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.f label{font-size:13px;font-weight:500}.f label em{color:var(--note);font-style:normal}
+.f .inp{height:44px}.f .ta{height:160px}
+.err{font-size:12px;color:var(--note)}
+.agree{border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:10px}
+/* T6 faq */
+.faqsearch{display:flex;gap:8px;max-width:560px}.faqsearch .inp{flex:1;height:48px}
+.cats{display:flex;gap:8px;flex-wrap:wrap}
+.cats span{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:12px}
+.cats span:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.acc{border-top:2px solid var(--ink)}
+.acc > div{border-bottom:1px solid var(--line);padding:18px 4px;display:grid;gap:12px}
+.acc .q{display:grid;grid-template-columns:28px 1fr 20px;gap:10px;align-items:center;font-weight:700}
+.acc .a{background:#f6f7f9;border-radius:8px;padding:16px;display:grid;gap:8px}
+.cs{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px;border-radius:12px;background:#f4f7fa;flex-wrap:wrap}
+/* T7 map */
+.maptabs{display:flex;gap:8px;flex-wrap:wrap}
+.maptabs span{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:12px}
+.maptabs span:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mapwrap{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+.mapwrap .map{height:380px}
+.addr{display:grid;gap:16px;align-content:start}
+.addr .it{display:grid;grid-template-columns:70px 1fr;gap:10px;font-size:12px;align-items:center}
+.tbl{display:grid;grid-template-columns:1fr 2fr 1fr;border-top:2px solid var(--ink);font-size:12px}
+.tbl > *{padding:12px 8px;border-bottom:1px solid var(--line)}
+.tbl b{font-weight:700}
+.panel[hidden]{display:none}
+@container (max-width:600px){
+  .gnb,.util .pc{display:none}.burger{display:block}
+  .tl,.dhero,.mapwrap,.f{grid-template-columns:1fr}
+  .tl{gap:12px}
+  .news,.cf,.info{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .search{width:100%}.search .inp{flex:1;width:auto}
+  .dhero .img{height:280px}
+  .f{gap:6px}
+  .blk > .n{left:auto;right:0}
+  .tbl{grid-template-columns:1fr 1.6fr}.tbl .tel{display:none}
+}
+@media(max-width:1100px){.layout{grid-template-columns:1fr}.notes{position:static;max-height:none}}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <h1>하이트진로 v2 · 서브 와이어프레임</h1>
+  <button data-t="t2" aria-pressed="true">T2 소개형</button>
+  <button data-t="t3" aria-pressed="false">T3 목록형</button>
+  <button data-t="t4" aria-pressed="false">T4 상세형</button>
+  <button data-t="t5" aria-pressed="false">T5 폼형</button>
+  <button data-t="t6" aria-pressed="false">T6 FAQ형</button>
+  <button data-t="t7" aria-pressed="false">T7 지도형</button>
+  <span class="sep"></span>
+  <button id="pc" aria-pressed="true">PC</button>
+  <button id="mo" aria-pressed="false">Mobile</button>
+</div>
+
+<div class="layout">
+<div class="stage"><div class="frame" id="frame">
+
+  <header class="hd">
+    <div class="box logo">LOGO</div>
+    <nav class="gnb" id="gnb"><span data-g="company">회사소개</span><span data-g="brands">브랜드</span><span data-g="news">소식</span><span data-g="esg">ESG</span><span data-g="careers">인재채용</span><span data-g="support">고객센터</span></nav>
+    <div class="util"><span class="pc">🔍</span><span class="chip pc">KO | EN</span><span class="burger"></span></div>
+  </header>
+
+  <!-- 공통 서브 비주얼 -->
+  <section class="sv" id="sv"><span class="n">1</span>
+    <div class="crumb" id="crumb"></div>
+    <div class="h title"></div>
+    <div class="t" style="width:280px"></div>
+    <nav class="lnb" id="lnb"></nav>
+  </section>
+
+  <!-- T2 소개형 : 연혁 -->
+  <main class="body panel" id="t2">
+    <div class="blk"><span class="n">2</span>
+      <div class="era"><span>1924–1972 창업기</span><span>1973–1989 도약기</span><span>1990–2004 성장기</span><span>2005– 글로벌 성장기</span></div>
+    </div>
+    <div class="blk"><span class="n">3</span>
+      <div class="tl">
+        <div class="stack"><div class="year">1924</div><div class="t" style="width:80%"></div><div class="box x" style="height:130px">시대 대표 이미지</div></div>
+        <ul>
+          <li><i>10월</i><div class="t"></div></li>
+          <li><i>03월</i><div class="t" style="width:80%"></div></li>
+          <li><i>07월</i><div class="t" style="width:65%"></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="blk"><div class="tl"><div class="year">1933</div><ul><li><i>08월</i><div class="t" style="width:70%"></div></li><li><i>12월</i><div class="t" style="width:55%"></div></li></ul></div></div>
+  </main>
+
+  <!-- T3 목록형 : 뉴스 -->
+  <main class="body panel" id="t3" hidden>
+    <div class="blk"><span class="n">2</span>
+      <div class="listbar"><span style="font-size:13px">Total <b>1,579</b></span>
+        <div class="search"><div class="box sel">제목 ▾</div><div class="box inp" style="place-items:center start;padding-left:12px">검색어 입력</div><span class="btn fill">검색</span></div></div>
+    </div>
+    <div class="blk"><span class="n">3</span>
+      <div class="news">
+        <div class="card"><div class="box x img">썸네일</div><div class="t" style="width:30%"></div><div class="h"></div><div class="t" style="width:85%"></div></div>
+        <div class="card"><div class="box x img">썸네일</div><div class="t" style="width:30%"></div><div class="h"></div><div class="t" style="width:85%"></div></div>
+        <div class="card"><div class="box x img">썸네일</div><div class="t" style="width:30%"></div><div class="h"></div><div class="t" style="width:85%"></div></div>
+        <div class="card"><div class="box x img">썸네일</div><div class="t" style="width:30%"></div><div class="h"></div><div class="t" style="width:85%"></div></div>
+        <div class="card"><div class="box x img">썸네일</div><div class="t" style="width:30%"></div><div class="h"></div><div class="t" style="width:85%"></div></div>
+        <div class="card"><div class="box x img">썸네일</div><div class="t" style="width:30%"></div><div class="h"></div><div class="t" style="width:85%"></div></div>
+      </div>
+    </div>
+    <div class="blk"><span class="n">4</span><div class="pager"><span>‹</span><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>›</span></div></div>
+  </main>
+
+  <!-- T4 상세형 : 브랜드 상세 -->
+  <main class="body panel" id="t4" hidden>
+    <div class="blk"><span class="n">2</span>
+      <div class="dhero">
+        <div class="box x img">제품 이미지</div>
+        <div class="stack">
+          <div class="h" style="width:60%;height:34px"></div>
+          <div class="t"></div><div class="t" style="width:80%"></div>
+          <div class="spec" style="margin-top:16px"><b>용량</b><div class="t" style="width:70%"></div><b>알코올</b><div class="t" style="width:30%"></div><b>원료</b><div class="t" style="width:60%"></div></div>
+          <div class="row" style="margin-top:8px"><span class="chip">IG</span><span class="chip">YT</span><span class="chip">Blog</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="blk"><span class="n">3</span>
+      <div class="stack"><div class="h" style="width:180px"></div>
+        <div class="steps"><div class="box">공정 1</div><div class="box">공정 2</div><div class="box">공정 3</div><div class="box">공정 4</div></div></div>
+    </div>
+    <div class="blk"><span class="n">4</span>
+      <div class="stack"><div class="row" style="justify-content:space-between"><div class="h" style="width:140px"></div><span style="font-size:12px">TV CF · PRINT</span></div>
+        <div class="cf"><div class="box x img">▶ CF</div><div class="box x img">▶ CF</div><div class="box x img">▶ CF</div></div></div>
+    </div>
+    <div class="blk"><span class="n">5</span><div class="row" style="justify-content:space-between"><span class="btn">← 이전 브랜드</span><span class="btn">다음 브랜드 →</span></div></div>
+  </main>
+
+  <!-- T5 폼형 : 1:1 문의 -->
+  <main class="body panel" id="t5" hidden>
+    <div class="blk"><span class="n">2</span>
+      <div class="info"><div class="box"><b>상담 시간</b>평일 09:00–18:00</div><div class="box"><b>답변 기간</b>영업일 기준 평균 2일</div><div class="box"><b>답변 확인</b>입력한 이메일로 발송</div></div>
+    </div>
+    <div class="blk"><span class="n">3</span>
+      <div class="form">
+        <div class="f"><label>문의 유형 <em>*</em></label><div class="box inp" style="place-items:center start;padding-left:12px">선택 ▾</div></div>
+        <div class="f"><label>이름 <em>*</em></label><div class="box inp"></div></div>
+        <div class="f"><label>이메일 <em>*</em></label><div class="stack" style="gap:6px"><div class="box inp" style="border-color:var(--note)"></div><span class="err">올바른 이메일 형식이 아닙니다</span></div></div>
+        <div class="f"><label>연락처</label><div class="box inp"></div></div>
+        <div class="f"><label>제목 <em>*</em></label><div class="box inp"></div></div>
+        <div class="f"><label>내용 <em>*</em></label><div class="box ta" style="place-items:end end">0 / 2000</div></div>
+      </div>
+    </div>
+    <div class="blk"><span class="n">4</span>
+      <div class="agree" style="max-width:760px"><b style="font-size:13px">개인정보 수집·이용 동의 <em style="color:var(--note);font-style:normal">*</em></b><div class="box" style="height:80px">약관 내용 (스크롤)</div><span style="font-size:12px">☐ 동의합니다</span></div>
+      <div class="row" style="justify-content:center;margin-top:24px"><span class="btn">취소</span><span class="btn fill">문의 등록</span></div>
+    </div>
+  </main>
+
+  <!-- T6 FAQ형 -->
+  <main class="body panel" id="t6" hidden>
+    <div class="blk"><span class="n">2</span>
+      <div class="stack" style="gap:16px">
+        <div class="faqsearch"><div class="box inp" style="place-items:center start;padding-left:14px">궁금한 내용을 검색하세요</div><span class="btn fill">검색</span></div>
+        <div class="cats"><span>BEST 5</span><span>제품</span><span>제품 불만</span><span>채용</span><span>공장견학</span><span>광고/웹사이트</span><span>기타</span></div>
+      </div>
+    </div>
+    <div class="blk"><span class="n">3</span>
+      <div class="acc">
+        <div><div class="q"><span>Q</span><div class="t" style="width:70%"></div><span>−</span></div><div class="a"><div class="t"></div><div class="t" style="width:85%"></div><div class="t" style="width:60%"></div></div></div>
+        <div><div class="q"><span>Q</span><div class="t" style="width:55%"></div><span>+</span></div></div>
+        <div><div class="q"><span>Q</span><div class="t" style="width:65%"></div><span>+</span></div></div>
+        <div><div class="q"><span>Q</span><div class="t" style="width:45%"></div><span>+</span></div></div>
+      </div>
+    </div>
+    <div class="blk"><span class="n">4</span>
+      <div class="cs"><div class="stack" style="gap:6px"><b>원하는 답을 찾지 못하셨나요?</b><span style="font-size:12px;color:var(--sub)">맥주 080-210-0150 · 소주 080-022-3276 (평일 09–18시)</span></div><span class="btn fill">1:1 문의하기 →</span></div>
+    </div>
+  </main>
+
+  <!-- T7 지도형 : 오시는 길 -->
+  <main class="body panel" id="t7" hidden>
+    <div class="blk"><span class="n">2</span><div class="maptabs"><span>본사</span><span>지점</span><span>공장</span><span>해외법인</span></div></div>
+    <div class="blk"><span class="n">3</span>
+      <div class="mapwrap">
+        <div class="box x map">Kakao Map (커스텀 마커)</div>
+        <div class="addr">
+          <div class="h" style="width:60%"></div>
+          <div class="it"><b>주소</b><div class="t"></div></div>
+          <div class="it"><b>대표전화</b><div class="t" style="width:50%"></div></div>
+          <div class="it"><b>지하철</b><div class="t" style="width:80%"></div></div>
+          <div class="it"><b>버스</b><div class="t" style="width:70%"></div></div>
+          <div class="row" style="margin-top:6px"><span class="btn">주소 복사</span><span class="btn">지도 앱에서 보기 ↗</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="blk"><span class="n">4</span>
+      <div class="stack" style="gap:14px"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><b style="font-size:13px">지점 탭 예시</b><div class="search"><div class="box inp" style="place-items:center start;padding-left:12px">지점명 · 주소 검색</div></div></div>
+        <div class="tbl"><b>지점명</b><b>주소</b><b class="tel">전화</b><div class="t"></div><div class="t" style="width:85%"></div><div class="t tel" style="width:70%"></div><div class="t"></div><div class="t" style="width:75%"></div><div class="t tel" style="width:70%"></div></div></div>
+    </div>
+  </main>
+
+  <footer class="ft">FOOTER (메인과 동일)</footer>
+</div></div>
+
+<aside class="notes" id="notes"></aside>
+</div>
+
+<script>
+const T={
+ t2:{g:'company',crumb:'HOME › 회사소개 › 연혁',lnb:['개요','연혁','CI','공장소개','오시는 길'],on:1,title:'T2 소개형',ex:'예시: 회사소개 > 연혁 · 적용: 개요, CI, 인재상, ESG 개요, 정책류',
+  notes:[['서브 비주얼 + LNB','모든 서브 공통. 브레드크럼 · 페이지 제목 · 한 줄 설명 · 가로 LNB 탭(모바일은 가로 스크롤). 실제 사이트의 왼쪽 LNB를 가로 탭으로 바꿔 콘텐츠 폭 확보'],['시대 구분 앵커','실제 사이트와 같은 4개 시대 구분. 누르면 해당 시대로 스크롤되고, 스크롤 위치에 따라 활성 탭 자동 전환(sticky)'],['연도 타임라인','연도 · 대표 이미지 + 월별 항목. 화면에 들어올 때 순차 등장. 이미지로 된 제목을 텍스트로 바꿔 접근성 개선(v1 분석 지적 사항)']],
+  ref:'실제 /company/history.asp: 왼쪽 LNB + 4개 시대 앵커 + 연도별 글머리 목록'},
+ t3:{g:'news',crumb:'HOME › 소식 › 뉴스',lnb:['뉴스','광고 갤러리','성공사례','SNS'],on:0,title:'T3 목록형',ex:'예시: 소식 > 뉴스 · 적용: 광고 갤러리, 공장소개, 전체 제품',
+  notes:[['서브 비주얼 + LNB','공통'],['건수 + 검색','총 건수, 검색 조건(제목/내용) + 검색어. 검색어·페이지를 URL 쿼리로 유지해 공유 가능'],['카드 그리드','썸네일 · 날짜 · 제목 · 요약. PC 3열 / 모바일 1열. 클릭 시 상세(T4 변형)'],['페이지네이션','페이지당 9개, 숫자 + 이전/다음. 정적 생성이라 페이지마다 미리 빌드']],
+  ref:'실제 /socialmedia/press_list.asp: Total 건수 + 제목/내용 검색 + 썸네일 카드 + 숫자 페이지네이션'},
+ t4:{g:'brands',crumb:'HOME › 브랜드 › 참이슬 fresh',lnb:['제품 정보','TV CF','PRINT'],on:0,title:'T4 상세형',ex:'예시: 브랜드 > 참이슬 fresh · 적용: 뉴스 상세, 공장 상세',
+  notes:[['서브 비주얼 + 탭','브랜드 상세는 LNB 대신 브랜드 내부 탭(제품 정보 / TV CF / PRINT) — 실제 사이트 구성 그대로'],['제품 히어로','제품 이미지 + 이름 · 설명 + 스펙 표(용량, 알코올, 원료) + 브랜드 SNS'],['생산 공정','공정 단계 카드. 스크롤에 따라 단계별 강조'],['TV CF','영상 썸네일 그리드 → 클릭 시 영상 모달(유튜브 임베드)'],['이전/다음 브랜드','다른 브랜드로 바로 이동']],
+  ref:'실제 /brand/view.asp: HOME·제품·TV CF·PRINT 탭, 제품 정보 표, 생산공정 설명, CF 썸네일'},
+ t5:{g:'support',crumb:'HOME › 고객센터 › 1:1 문의',lnb:['FAQ','1:1 문의'],on:1,title:'T5 폼형',ex:'예시: 고객센터 > 1:1 문의',
+  notes:[['서브 비주얼 + LNB','공통'],['안내 블록','상담 시간 · 답변 기간 · 답변 확인 방법 (실제 사이트 안내 문구 기준)'],['문의 폼','필수 표시(*), 입력 즉시 + 제출 시 유효성 검사, 오류 문구는 필드 아래 표시하고 스크린리더에도 전달. 정적 배포라 전송은 폼 서비스(Formspree 등)나 mailto로 처리 — 개발 단계에서 확정'],['개인정보 동의 + 등록','동의 체크 전에는 등록 비활성. 등록 후 완료 화면']],
+  ref:'실제 /customer/qna.asp: 운영시간 · 상담내역 확인 · 주의사항 안내 + 문의 작성 버튼'},
+ t6:{g:'support',crumb:'HOME › 고객센터 › FAQ',lnb:['FAQ','1:1 문의'],on:0,title:'T6 FAQ형',ex:'예시: 고객센터 > FAQ · 적용: 인재채용 > 지원자 FAQ',
+  notes:[['서브 비주얼 + LNB','공통'],['검색 + 카테고리','키워드 검색 + 질문 유형 탭(BEST 5, 제품, 채용, 공장견학 등 — 실제 사이트 분류 기준)'],['아코디언','질문을 누르면 답변 펼침. 하나만 열기, 키보드 조작, aria-expanded 적용'],['문의 유도','못 찾았을 때 고객센터 번호 + 1:1 문의 바로가기']],
+  ref:'실제 /customer/faq.asp: 검색 + 질문유형 필터 + 아코디언 + 고객센터 번호'},
+ t7:{g:'company',crumb:'HOME › 회사소개 › 오시는 길',lnb:['개요','연혁','CI','공장소개','오시는 길'],on:4,title:'T7 지도형',ex:'예시: 회사소개 > 오시는 길',
+  notes:[['서브 비주얼 + LNB','공통'],['위치 탭','본사 / 지점 / 공장 / 해외법인 (실제 사이트 기준, 계열사 탭은 제외)'],['지도 + 정보','Kakao Map(v1 기능 계승) + 주소 · 전화 · 교통. 주소 복사, 지도 앱 열기 버튼'],['지점 목록','지점 탭에서는 검색 + 표(지점명 · 주소 · 전화). 모바일에서는 전화 열 숨기고 행 클릭 시 전화 연결']],
+  ref:'실제 /company/map.asp: 본사·지점·공장·계열사·해외법인 탭, 지점 표 + 검색'}
+};
+const frame=document.getElementById('frame');
+function show(id){
+  const d=T[id];
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==id);
+  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===id));
+  document.querySelectorAll('#gnb span').forEach(s=>s.classList.toggle('on',s.dataset.g===d.g));
+  document.getElementById('crumb').textContent=d.crumb;
+  document.getElementById('lnb').innerHTML=d.lnb.map((l,i)=>`<span class="${i===d.on?'on':''}">${l}</span>`).join('');
+  document.getElementById('notes').innerHTML=`<h2>${d.title}</h2><p class="ex">${d.ex}</p><ol>${d.notes.map((n,i)=>`<li><span class="n">${i+1}</span><div><b>${n[0]}</b>${n[1]}</div></li>`).join('')}</ol><p class="ref"><b>참고:</b> ${d.ref}</p>`;
+}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>show(b.dataset.t));
+const pc=document.getElementById('pc'),mo=document.getElementById('mo');
+function set(m){frame.classList.toggle('mobile',m);pc.setAttribute('aria-pressed',!m);mo.setAttribute('aria-pressed',m);}
+pc.onclick=()=>set(false);mo.onclick=()=>set(true);
+show('t2');
+</script>
+</body>
+</html>

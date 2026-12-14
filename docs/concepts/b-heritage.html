@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 B · Heritage &amp; Modern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;500;700;900&family=Noto+Sans+KR:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="switcher.css">
+<style>
+:root{--cream:#f5efe4;--paper:#fbf8f2;--navy:#13224a;--gold:#b08a4e;--ink:#1c1c1c;--sub:#6b6458;--line:#d9cfbd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:22px 6vw;background:rgba(251,248,242,.92);border-bottom:1px solid var(--line)}
+.logo{font-family:'Noto Serif KR',serif;font-weight:900;letter-spacing:.2em;color:var(--navy)}
+nav{display:flex;gap:40px;font-size:14px;letter-spacing:.04em}
+nav a:hover{color:var(--gold)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:76px;background:var(--cream)}
+.hero-text{display:flex;flex-direction:column;justify-content:center;padding:60px 6vw;border-right:1px solid var(--line)}
+.since{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--gold)}
+h1{font-family:'Noto Serif KR',serif;font-size:clamp(40px,5.4vw,78px);font-weight:300;line-height:1.2;color:var(--navy);margin:18px 0 28px;letter-spacing:-.02em}
+h1 strong{font-weight:900}
+.lead{font-size:17px;line-height:1.9;color:var(--sub);max-width:440px}
+.more{margin-top:44px;display:inline-flex;gap:14px;align-items:center;font-size:14px;letter-spacing:.15em;color:var(--navy);border-bottom:1px solid var(--navy);padding-bottom:6px;width:max-content;transition:.3s}
+.more:hover{gap:24px;color:var(--gold);border-color:var(--gold)}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;background:var(--navy);overflow:hidden}
+.hero-visual .year{position:absolute;font-family:'Cormorant Garamond',serif;font-size:clamp(140px,20vw,300px);color:rgba(176,138,78,.18);letter-spacing:-.04em;line-height:1}
+.hero-visual img{position:relative;height:min(70vh,560px);filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+.hero-visual .tag{position:absolute;bottom:40px;left:40px;color:var(--cream);font-family:'Noto Serif KR',serif;font-size:14px;letter-spacing:.2em}
+.timeline{padding:120px 6vw;background:var(--paper)}
+.timeline h2{font-family:'Noto Serif KR',serif;font-weight:500;font-size:34px;color:var(--navy);margin-bottom:60px}
+.track{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--navy)}
+.step{padding:28px 20px 0 0;position:relative}
+.step::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.step b{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:500;color:var(--navy)}
+.step p{margin-top:8px;font-size:14px;line-height:1.7;color:var(--sub)}
+.editorial{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line)}
+.editorial article{padding:56px 40px;border-right:1px solid var(--line);transition:.4s}
+.editorial article:hover{background:var(--cream)}
+.editorial small{font-size:12px;letter-spacing:.25em;color:var(--gold)}
+.editorial h3{font-family:'Noto Serif KR',serif;font-size:24px;color:var(--navy);margin:14px 0}
+.editorial p{font-size:14px;line-height:1.8;color:var(--sub)}
+@media(max-width:900px){nav{display:none}.hero{grid-template-columns:1fr}.hero-text{border:0}.hero-visual{min-height:70vh}.track,.editorial{grid-template-columns:1fr}.step{padding-bottom:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#">HITEJINRO</a>
+<nav><a href="#">회사소개</a><a href="#">제품소개</a><a href="#">지속가능경영</a><a href="#">고객센터</a><a href="#">인재채용</a></nav></header>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="since">Since 1924</p>
+    <h1>한 세기의 시간,<br><strong>새로운 백년</strong>을 빚다</h1>
+    <p class="lead">1924년 평안남도 용강에서 시작된 진로의 이야기. 변하지 않는 원칙으로, 변화하는 세계와 함께 나아갑니다.</p>
+    <a class="more" href="#">OUR STORY <span>→</span></a>
+  </div>
+  <div class="hero-visual">
+    <span class="year">1924</span>
+    <img src="../../public/images/brand_1.png" alt="진로 소주와 두꺼비 캐릭터">
+    <span class="tag">真露 · 진로</span>
+  </div>
+</section>
+
+<section class="timeline">
+  <h2>걸어온 길</h2>
+  <div class="track">
+    <div class="step"><b>1924</b><p>진천양조상회 설립,<br>진로의 시작</p></div>
+    <div class="step"><b>1933</b><p>하이트의 뿌리,<br>조선맥주 설립</p></div>
+    <div class="step"><b>1998</b><p>참이슬 출시</p></div>
+    <div class="step"><b>2011</b><p>하이트진로<br>통합 출범</p></div>
+    <div class="step"><b>2024</b><p>창립 100주년,<br>새로운 백년</p></div>
+  </div>
+</section>
+
+<section class="editorial">
+  <article><small>SUSTAINABILITY</small><h3>지속가능경영</h3><p>환경과 사람, 사회와 함께 성장하는 책임 있는 기업을 지향합니다.</p></article>
+  <article><small>INVESTOR</small><h3>IR 정보</h3><p>투명한 경영과 신뢰를 바탕으로 주주가치를 높여갑니다.</p></article>
+  <article><small>CAREERS</small><h3>인재채용</h3><p>다음 백년을 함께 만들어갈 사람을 기다립니다.</p></article>
+</section>
+<script src="switcher.js" data-current="b"></script>
+</body>
+</html>
