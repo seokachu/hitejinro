@@ -37,7 +37,7 @@ export default async function LangLayout({ children, params }: { children: React
           <style>{'.gate{display:none}html body{overflow:auto}'}</style>
         </noscript>
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <a className="skip" href="#main">
           {d.skip}
         </a>
