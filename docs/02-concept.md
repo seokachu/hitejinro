@@ -35,7 +35,10 @@
 - 벤치마킹 후보: 진로 두꺼비 캠페인, 코카콜라, 배달의민족 브랜드 사이트
 
 ## 3. 결정 필요 사항
-- [ ] 컨셉 선택: A / B / C / 혼합 → **컨셉별 메인 히어로 시안 3종을 직접 보고 결정**
+- [x] 컨셉 선택: **A. Fresh & Clear(청량) 채택** (2026-12-15)
+  - C. Play & Pop: **보관 — 추후 별도 버전으로 도전 예정** (`concepts/c-pop.html`, 태그 `concept-c-pop`)
+  - D. 청량+팝 혼합: 검토 후 미채택 (참고용 보관)
+  - B. 헤리티지: 미채택
 - [x] 기술 스택: **Next.js (App Router + TypeScript, `output: 'export'` 정적 빌드로 GitHub Pages 배포, `basePath: '/hitejinro'`, v1은 `public/v1/`로 유지)**
 - [x] 범위: **v1 페이지 전체 리뉴얼**
 

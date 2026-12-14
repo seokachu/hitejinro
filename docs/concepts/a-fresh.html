@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 A · Fresh &amp; Clear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="switcher.css">
+<style>
+:root{--ice:#eaf6ff;--sky:#7cc8f5;--blue:#0078c8;--deep:#0a3d6b;--text:#0d2236;--sub:#5b7186;--glass:rgba(255,255,255,.55);}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--text);background:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:20px 5vw;backdrop-filter:blur(14px);background:rgba(255,255,255,.4);border-bottom:1px solid rgba(255,255,255,.6)}
+.logo{font-weight:900;letter-spacing:.12em;color:var(--deep)}
+nav{display:flex;gap:36px;font-size:15px;font-weight:500}
+nav a{position:relative;padding:4px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--blue);transform:scaleX(0);transition:transform .3s}
+nav a:hover::after{transform:scaleX(1)}
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:120px 8vw 60px;background:radial-gradient(1200px 600px at 75% 40%,#d6efff 0%,transparent 60%),linear-gradient(180deg,#f5fbff 0%,var(--ice) 100%);overflow:hidden}
+.eyebrow{font-size:13px;letter-spacing:.3em;color:var(--blue);font-weight:700}
+h1{font-size:clamp(40px,6vw,84px);line-height:1.12;font-weight:300;margin:20px 0 24px;letter-spacing:-.02em}
+h1 b{font-weight:900;background:linear-gradient(90deg,var(--blue),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;line-height:1.7;color:var(--sub);max-width:460px}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:40px;padding:16px 30px;border-radius:999px;background:var(--deep);color:#fff;font-weight:500;transition:.3s}
+.cta:hover{background:var(--blue);gap:16px}
+.visual{position:relative;display:flex;justify-content:center}
+.orb{position:absolute;width:min(520px,80vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,rgba(255,255,255,.2) 40%,rgba(124,200,245,.35) 100%);box-shadow:inset -20px -30px 80px rgba(0,120,200,.15),0 40px 80px rgba(0,120,200,.12)}
+.visual img{position:relative;height:min(68vh,560px);filter:drop-shadow(0 30px 40px rgba(10,61,107,.25));animation:float 6s ease-in-out infinite}
+.bubble{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.8);animation:rise linear infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes rise{to{transform:translateY(-110vh);opacity:0}}
+.brands{padding:120px 8vw;background:linear-gradient(180deg,var(--ice),#fff)}
+.brands h2{font-size:36px;font-weight:300;margin-bottom:48px}
+.brands h2 b{font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--glass);backdrop-filter:blur(10px);border:1px solid #fff;border-radius:28px;padding:32px;text-align:center;box-shadow:0 20px 50px rgba(10,61,107,.08);transition:.4s}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(10,61,107,.15)}
+.card img{height:220px;object-fit:contain}
+.card h3{margin-top:20px;font-size:22px}
+.card p{color:var(--sub);font-size:14px;margin-top:6px}
+.stats{display:flex;justify-content:space-around;flex-wrap:wrap;gap:24px;padding:80px 8vw;background:var(--deep);color:#fff;text-align:center}
+.stats strong{display:block;font-size:48px;font-weight:900;color:var(--sky)}
+.stats span{font-size:14px;opacity:.8}
+@media(max-width:900px){nav{display:none}.hero{grid-template-columns:1fr;text-align:center;padding-top:100px}.lead{margin:0 auto}.visual{margin-top:40px}.cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#">HITEJINRO</a>
+<nav><a href="#">회사소개</a><a href="#">제품소개</a><a href="#">지속가능경영</a><a href="#">고객센터</a><a href="#">인재채용</a></nav></header>
+
+<section class="hero" id="hero">
+  <div>
+    <p class="eyebrow">FRESH · CLEAR · PURE</p>
+    <h1>가장 맑은 순간을<br><b>한 잔에 담다</b></h1>
+    <p class="lead">대나무 활성숯으로 네 번 걸러낸 깨끗함. 100년의 기술로 오늘의 청량함을 빚습니다.</p>
+    <a class="cta" href="#">제품 보러가기 <span>→</span></a>
+  </div>
+  <div class="visual"><div class="orb"></div><img src="../../images/brand_3.png" alt="참이슬 fresh 병과 잔"></div>
+</section>
+
+<section class="brands">
+  <h2>우리의 <b>대표 브랜드</b></h2>
+  <div class="cards">
+    <article class="card"><img src="../../images/brand_3.png" alt=""><h3>참이슬</h3><p>깨끗함의 기준</p></article>
+    <article class="card"><img src="../../images/brand_2.png" alt=""><h3>테라</h3><p>청정 라거</p></article>
+    <article class="card"><img src="../../images/brand_1.png" alt=""><h3>진로</h3><p>소주의 원조</p></article>
+  </div>
+</section>
+
+<section class="stats">
+  <div><strong>100</strong><span>년의 역사</span></div>
+  <div><strong>1위</strong><span>국내 주류업계</span></div>
+  <div><strong>80+</strong><span>개국 수출</span></div>
+</section>
+
+<script>
+const hero=document.getElementById('hero');
+for(let i=0;i<18;i++){const b=document.createElement('i');b.className='bubble';const s=6+Math.random()*22;Object.assign(b.style,{width:s+'px',height:s+'px',left:Math.random()*100+'%',animationDuration:8+Math.random()*10+'s',animationDelay:-Math.random()*15+'s'});hero.appendChild(b);}
+</script>
+<script src="switcher.js" data-current="a"></script>
+</body>
+</html>

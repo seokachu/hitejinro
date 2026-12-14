@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 C · Play &amp; Pop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="switcher.css">
+<style>
+:root{--jinro:#2f8fe0;--terra:#1f7a3a;--chamisul:#38b98a;--yellow:#ffd83d;--ink:#111;--bg:#fffaf0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+header{position:fixed;inset:16px 16px auto;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:#fff;border:3px solid var(--ink);border-radius:999px;box-shadow:5px 5px 0 var(--ink)}
+.logo{font-family:'Black Han Sans',sans-serif;font-size:22px}
+nav{display:flex;gap:8px;font-weight:700;font-size:14px}
+nav a{padding:8px 14px;border-radius:999px;transition:.2s}
+nav a:hover{background:var(--yellow)}
+.hero{min-height:100vh;padding:120px 24px 40px;display:flex;flex-direction:column}
+h1{font-family:'Black Han Sans',sans-serif;font-size:clamp(48px,9vw,140px);line-height:.95;letter-spacing:-.02em;margin-bottom:28px}
+h1 em{font-style:normal;background:var(--yellow);padding:0 .15em;border-radius:.2em;display:inline-block;transform:rotate(-2deg)}
+.panels{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;min-height:440px}
+.panel{position:relative;border:3px solid var(--ink);border-radius:32px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;box-shadow:6px 6px 0 var(--ink);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.panel:hover{transform:translateY(-10px) rotate(-1.5deg)}
+.panel img{height:82%;object-fit:contain;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.panel:hover img{transform:scale(1.08) rotate(3deg)}
+.panel h2{position:absolute;top:22px;left:26px;font-family:'Black Han Sans',sans-serif;font-size:42px;color:#fff;text-shadow:3px 3px 0 var(--ink)}
+.panel .sticker{position:absolute;top:24px;right:22px;background:var(--yellow);border:3px solid var(--ink);border-radius:50%;width:84px;height:84px;display:grid;place-items:center;text-align:center;font-weight:900;font-size:13px;line-height:1.2;transform:rotate(12deg)}
+.p1{background:var(--jinro)}.p2{background:var(--terra)}.p3{background:var(--chamisul)}
+.marquee{overflow:hidden;background:var(--ink);color:var(--yellow);border-block:3px solid var(--ink);padding:18px 0}
+.marquee div{display:flex;gap:48px;width:max-content;animation:slide 18s linear infinite;font-family:'Black Han Sans',sans-serif;font-size:32px;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+.play{padding:100px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{border:3px solid var(--ink);border-radius:24px;padding:28px;background:#fff;box-shadow:5px 5px 0 var(--ink);transition:.2s}
+.tile:hover{background:var(--yellow);transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+.tile b{font-family:'Black Han Sans',sans-serif;font-size:44px;display:block}
+.tile span{font-weight:700;font-size:14px}
+@media(max-width:900px){nav{display:none}.panels{grid-template-columns:1fr}.panel{min-height:380px}.play{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#">하이트진로</a>
+<nav><a href="#">회사소개</a><a href="#">제품소개</a><a href="#">지속가능경영</a><a href="#">고객센터</a><a href="#">인재채용</a></nav></header>
+
+<section class="hero">
+  <h1>오늘, <em>뭐 마실래?</em></h1>
+  <div class="panels">
+    <a class="panel p1" href="#"><h2>진로</h2><span class="sticker">두꺼비<br>등장!</span><img src="../../images/brand_1.png" alt="진로"></a>
+    <a class="panel p2" href="#"><h2>테라</h2><span class="sticker">청정<br>라거</span><img src="../../images/brand_2.png" alt="테라"></a>
+    <a class="panel p3" href="#"><h2>참이슬</h2><span class="sticker">깨끗<br>그 자체</span><img src="../../images/brand_3.png" alt="참이슬"></a>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>TERRA ✦ 참이슬 ✦ 진로 ✦ 켈리 ✦ 일품진로 ✦</span><span>TERRA ✦ 참이슬 ✦ 진로 ✦ 켈리 ✦ 일품진로 ✦</span>
+</div></div>
+
+<section class="play">
+  <a class="tile" href="#"><b>100</b><span>년째 놀 줄 아는 브랜드</span></a>
+  <a class="tile" href="#"><b>NEW</b><span>이번 시즌 신제품</span></a>
+  <a class="tile" href="#"><b>굿즈</b><span>두꺼비 굿즈 구경하기</span></a>
+  <a class="tile" href="#"><b>채용</b><span>우리랑 같이 일할래요?</span></a>
+</section>
+<script src="switcher.js" data-current="c"></script>
+</body>
+</html>
