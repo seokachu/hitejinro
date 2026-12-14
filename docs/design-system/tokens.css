@@ -1,0 +1,102 @@
+/* 하이트진로 v2 디자인 토큰 — 컨셉 A. Fresh & Clear
+ * Next.js 전환 시 app/styles/tokens.css 로 그대로 옮겨 사용
+ * 대비값은 흰 배경 기준 (WCAG AA 본문 4.5:1)
+ */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+:root {
+  /* ── Color · Primary (Blue) ── */
+  --blue-50:  #eaf6ff;  /* 섹션 배경 (ice) */
+  --blue-100: #d6efff;
+  --blue-200: #a8dbfb;
+  --blue-300: #7cc8f5;  /* 장식·어두운 배경 위 강조 (sky) */
+  --blue-400: #3aa8ea;  /* 장식 전용 */
+  --blue-500: #0096d6;  /* v1 대표색 — 장식 전용 (3.3:1, 텍스트 금지) */
+  --blue-600: #0078c8;  /* 브랜드 기본 · 버튼 · 링크 (4.65:1) */
+  --blue-700: #006bb3;  /* 호버 · 연한 배경 위 텍스트 (5.6:1) */
+  --blue-800: #0a3d6b;  /* 딥 블루 · 다크 섹션 (11.1:1) */
+  --blue-900: #0d2236;  /* 본문 텍스트 (16.2:1) */
+
+  /* ── Color · Neutral (cool gray) ── */
+  --gray-0:   #ffffff;
+  --gray-50:  #f5f8fb;
+  --gray-100: #edf1f5;
+  --gray-200: #dde4eb;  /* 구분선 */
+  --gray-300: #c3ccd6;  /* 입력창 테두리 */
+  --gray-400: #8a96a3;  /* 비활성 (텍스트 금지, 3.0:1) */
+  --gray-600: #5b7186;  /* 보조 텍스트 (5.1:1) */
+  --gray-900: #0d2236;
+
+  /* ── Color · Semantic ── */
+  --success: #167a4f;
+  --warning: #9a5b00;
+  --error:   #c62f2f;
+  --focus:   #0078c8;
+
+  /* ── Color · Role (컴포넌트는 이 값만 사용) ── */
+  --bg:            var(--gray-0);
+  --bg-subtle:     var(--gray-50);
+  --bg-brand:      var(--blue-50);
+  --bg-inverse:    var(--blue-800);
+  --text:          var(--blue-900);
+  --text-muted:    var(--gray-600);
+  --text-inverse:  #ffffff;
+  --text-brand:    var(--blue-600);
+  --border:        var(--gray-200);
+  --border-strong: var(--gray-300);
+  --action:        var(--blue-600);
+  --action-hover:  var(--blue-700);
+  --glass:         rgba(255, 255, 255, .55);
+  --glass-border:  rgba(255, 255, 255, .8);
+  --dim:           rgba(13, 34, 54, .6);
+
+  /* ── Typography ── */
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --fs-display: clamp(2.5rem, 1.6rem + 4vw, 5.25rem); /* 40 → 84 */
+  --fs-h1: clamp(2rem, 1.6rem + 1.6vw, 3rem);         /* 32 → 48 */
+  --fs-h2: clamp(1.625rem, 1.4rem + .8vw, 2rem);      /* 26 → 32 */
+  --fs-h3: 1.5rem;     /* 24 */
+  --fs-h4: 1.25rem;    /* 20 */
+  --fs-lead: 1.125rem; /* 18 */
+  --fs-body: 1rem;     /* 16 */
+  --fs-small: .875rem; /* 14 */
+  --fs-caption: .75rem;/* 12 */
+  --fw-light: 300; --fw-regular: 400; --fw-medium: 500; --fw-bold: 700; --fw-black: 900;
+  --lh-tight: 1.2; --lh-snug: 1.4; --lh-body: 1.7;
+  --ls-tight: -.02em; --ls-wide: .2em;
+
+  /* ── Spacing (4px base) ── */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px; --sp-10: 128px;
+
+  /* ── Layout ── */
+  --container: 1200px;
+  --gutter: 16px;            /* mobile */
+  --section-y: var(--sp-8);  /* mobile 64 → desktop 128 */
+  --header-h: 64px;
+
+  /* ── Radius ── */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-xl: 28px; --r-full: 999px;
+
+  /* ── Shadow (blue-tinted) ── */
+  --sh-sm: 0 2px 8px rgba(10, 61, 107, .06);
+  --sh-md: 0 12px 32px rgba(10, 61, 107, .10);
+  --sh-lg: 0 30px 60px rgba(10, 61, 107, .16);
+  --blur-glass: 14px;
+
+  /* ── Motion ── */
+  --dur-fast: 150ms; --dur-base: 300ms; --dur-slow: 600ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+
+  /* ── Z-index ── */
+  --z-header: 100; --z-dropdown: 200; --z-modal: 1000; --z-toast: 1100;
+}
+
+/* Breakpoints (mobile-first, min-width): sm 640 · md 768 · lg 1024 · xl 1280 */
+@media (min-width: 768px)  { :root { --gutter: 24px; --section-y: var(--sp-9); --header-h: 72px; } }
+@media (min-width: 1024px) { :root { --gutter: 40px; --section-y: var(--sp-10); --header-h: 80px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+}
