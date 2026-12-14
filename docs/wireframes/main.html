@@ -15,18 +15,19 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink)
 .toolbar button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding:24px;align-items:start}
 .stage{display:flex;justify-content:center}
-.frame{width:1280px;max-width:100%;background:var(--frame);border:1px solid var(--line);border-radius:12px;overflow:hidden;container-type:inline-size;transition:width .3s}
+.frame{position:relative;width:1280px;max-width:100%;background:var(--frame);border:1px solid var(--line);border-radius:12px;overflow:hidden;container-type:inline-size;transition:width .3s}
 .frame.mobile{width:390px}
 .notes{position:sticky;top:76px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;max-height:calc(100vh - 100px);overflow:auto}
 .notes h2{font-size:15px;margin-bottom:12px}
-.notes ol{list-style:none;display:grid;gap:12px}
+.notes ol{list-style:none;display:grid;gap:14px}
 .notes li{display:grid;grid-template-columns:24px 1fr;gap:10px;line-height:1.55;font-size:13px;color:var(--sub)}
 .notes li b{color:var(--ink);display:block;font-size:13.5px}
+.notes .ref{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.6}
 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--note);color:#fff;font-size:12px;font-weight:700;flex:none}
-.sec{position:relative;padding:48px 6cqw;border-bottom:1px dashed var(--line)}
+.sec{position:relative;padding:56px 6cqw;border-bottom:1px dashed var(--line)}
 .sec > .n{position:absolute;top:12px;left:12px}
-.label{font-size:11px;letter-spacing:.15em;color:var(--sub);font-weight:700;margin-bottom:14px;text-transform:uppercase}
-.box{background:var(--box);border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;color:var(--sub);font-size:12px;text-align:center;padding:8px}
+.label{font-size:11px;letter-spacing:.15em;color:var(--sub);font-weight:700;margin-bottom:16px;text-transform:uppercase}
+.box{background:var(--box);border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--sub);font-size:12px;text-align:center;padding:8px}
 .x{background:linear-gradient(to top right,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px)),linear-gradient(to top left,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px)),var(--box)}
 .t{height:10px;background:var(--box2);border-radius:4px}
 .h{height:22px;background:var(--box2);border-radius:6px}
@@ -36,56 +37,54 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink)
 /* header */
 .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 6cqw;border-bottom:1px solid var(--line);background:#f8f9fb;position:relative}
 .hd .logo{width:120px;height:28px}
-.gnb{display:flex;gap:24px;font-weight:500;font-size:13px}
+.gnb{display:flex;gap:28px;font-weight:500;font-size:13px}
 .util{display:flex;gap:10px;align-items:center;font-size:12px}
 .chip{border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff}
-.burger{display:none;width:28px;height:20px;border-block:3px solid var(--ink);position:relative}
+.burger{display:none;width:26px;height:18px;border-block:3px solid var(--ink);position:relative}
 .burger::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:var(--ink);transform:translateY(-50%)}
-.hd > .n{position:absolute;top:-6px;left:-6px}
-.mega{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;padding:20px 6cqw;background:#fbfcfd;border-bottom:1px solid var(--line);font-size:12px;color:var(--sub);position:relative}
-.mega b{color:var(--ink);display:block;margin-bottom:6px}
-.mega > .n{position:absolute;top:8px;right:8px}
+.hd > .n{position:absolute;top:4px;left:4px}
 /* hero */
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;min-height:560px;background:#f4f7fa}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:600px;background:#f4f7fa}
 .hero .copy{display:grid;gap:14px}
-.hero .visual{height:440px;border-radius:50%;aspect-ratio:1;justify-self:center}
-.dots{display:flex;gap:6px;margin-top:20px}
-.dots i{width:28px;height:4px;background:var(--box2);border-radius:2px}.dots i:first-child{background:var(--ink)}
-/* brand tabs */
-.tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
-.tabs span{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:12px}
-.tabs span:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
-.brand{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.brand .img{height:360px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hero .visual{height:460px}
+.thumbs{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.thumbs span{width:44px;height:56px;border:1px solid var(--line);border-radius:8px;background:var(--box)}
+.thumbs span:first-child{border:2px solid var(--ink)}
+/* hot click */
+.bento{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:16px}
+.bento .big{grid-row:span 2}
+/* sns */
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{display:grid;gap:10px}
-.card .img{height:180px}
-.stat{text-align:center;display:grid;gap:8px;justify-items:center}
-.stat .num{width:90px;height:44px}
 .sns .img{aspect-ratio:1}
 .ft{display:grid;grid-template-columns:2fr 1fr;gap:24px;padding:40px 6cqw;background:#e9ecef;position:relative}
 .ft > .n{position:absolute;top:12px;left:12px}
 .v1link{font-size:12px;text-decoration:underline;color:var(--accent)}
-/* mobile via container query */
+/* age gate */
+.gate{position:absolute;inset:0;z-index:20;background:rgba(43,49,56,.55);display:grid;place-items:center;padding:20px}
+.gate[hidden]{display:none}
+.gate .modal{position:relative;background:#fff;border-radius:16px;padding:36px;width:min(420px,100%);display:grid;gap:14px;text-align:center;justify-items:center}
+.gate .modal > .n{position:absolute;top:10px;left:10px}
+/* mobile */
 @container (max-width:600px){
-  .gnb,.util .chip.lang-pc,.util .search-pc,.mega{display:none}
+  .gnb,.util .pc{display:none}
   .burger{display:block}
   .hero{grid-template-columns:1fr;min-height:auto;text-align:center}
   .hero .copy{justify-items:center}
-  .hero .visual{height:260px}
-  .brand,.g3,.ft{grid-template-columns:1fr}
-  .brand .img{height:240px}
+  .hero .visual{height:280px;order:-1}
+  .thumbs{justify-content:center}
+  .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .bento .big{grid-column:span 2;grid-row:auto;height:220px}
+  .bento > :not(.big){height:150px}
   .g4{grid-template-columns:1fr 1fr}
-  .scroll-x{display:flex;overflow:auto;gap:12px}
-  .scroll-x > *{flex:0 0 75%}
+  .ft{grid-template-columns:1fr}
 }
 @media(max-width:1100px){.layout{grid-template-columns:1fr}.notes{position:static;max-height:none}}
 </style>
 </head>
 <body>
 <div class="toolbar">
-  <h1>하이트진로 v2 · 메인 와이어프레임 <small style="color:var(--sub);font-weight:400">(T1 · 컨셉 A 청량)</small></h1>
+  <h1>하이트진로 v2 · 메인 와이어프레임 <small style="color:var(--sub);font-weight:400">(간소화 · 컨셉 A 청량)</small></h1>
+  <button id="gateBtn" aria-pressed="false">연령 확인 보기</button>
   <button id="pc" aria-pressed="true">PC 1280</button>
   <button id="mo" aria-pressed="false">Mobile 390</button>
 </div>
@@ -93,100 +92,74 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink)
 <div class="layout">
 <div class="stage"><div class="frame" id="frame">
 
-  <header class="hd"><span class="n">1</span>
-    <div class="box logo">LOGO</div>
-    <nav class="gnb"><span>회사소개</span><span>제품소개</span><span>소식</span><span>지속가능경영</span><span>인재채용</span><span>고객센터</span></nav>
-    <div class="util"><span class="search-pc">🔍</span><span class="chip lang-pc">KO | EN</span><span class="chip">v1 보기</span><span class="burger" aria-label="메뉴"></span></div>
-  </header>
-  <div class="mega"><span class="n">2</span>
-    <div><b>회사소개</b>개요<br>연혁<br>CI<br>공장소개<br>오시는 길</div>
-    <div><b>제품소개</b>브랜드<br>신제품<br>전체 제품<br>주류 가이드</div>
-    <div><b>소식</b>뉴스<br>광고 갤러리<br>성공사례<br>SNS</div>
-    <div><b>지속가능경영</b>ESG 개요<br>경영·인증방침<br>사회공헌<br>스포츠 후원<br>동반성장<br>IR 정보</div>
-    <div><b>인재채용</b>인재상<br>직무소개<br>채용절차<br>복리후생<br>지원자 FAQ</div>
-    <div><b>고객센터</b>FAQ<br>1:1 문의</div>
+  <div class="gate" id="gate" hidden>
+    <div class="modal"><span class="n">0</span>
+      <div class="box" style="width:110px;height:26px">LOGO</div>
+      <div class="h" style="width:80%"></div>
+      <div class="t" style="width:90%"></div>
+      <div class="row" style="margin-top:8px"><span class="btn fill">네, 만 19세 이상입니다</span><span class="btn">아니요</span></div>
+    </div>
   </div>
 
-  <section class="sec hero"><span class="n">3</span>
+  <header class="hd"><span class="n">1</span>
+    <div class="box logo">LOGO</div>
+    <nav class="gnb"><span>회사소개</span><span>브랜드</span><span>소식</span><span>ESG</span><span>인재채용</span><span>고객센터</span></nav>
+    <div class="util"><span class="pc">🔍</span><span class="chip pc">KO | EN</span><span class="burger" aria-label="메뉴"></span></div>
+  </header>
+
+  <section class="sec hero"><span class="n">2</span>
     <div class="copy">
-      <div class="label">Eyebrow · FRESH CLEAR PURE</div>
-      <div class="h" style="width:90%;height:44px"></div>
-      <div class="h" style="width:70%;height:44px"></div>
-      <div class="t" style="width:80%"></div><div class="t" style="width:60%"></div>
-      <div class="row" style="margin-top:12px"><span class="btn fill">제품 보러가기 →</span><span class="btn">▶ 광고 영상</span></div>
-      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="label">Brand · 참이슬 fresh</div>
+      <div class="h" style="width:85%;height:46px"></div>
+      <div class="t" style="width:75%"></div><div class="t" style="width:55%"></div>
+      <div class="row" style="margin-top:12px"><span class="btn fill">브랜드 보기 →</span></div>
+      <div class="thumbs" aria-label="브랜드 선택"><span></span><span></span><span></span><span></span><span></span><span></span></div>
     </div>
-    <div class="box x visual">제품 비주얼<br>(오브 + 버블 애니메이션)</div>
+    <div class="box x visual">제품 비주얼 (브랜드별 전환)</div>
   </section>
 
-  <section class="sec"><span class="n">4</span>
-    <div class="label">Our Brands</div>
-    <div class="tabs"><span>참이슬</span><span>진로</span><span>테라</span><span>켈리</span><span>일품진로</span></div>
-    <div class="brand">
-      <div class="box x img">브랜드 이미지</div>
-      <div style="display:grid;gap:12px"><div class="h" style="width:50%"></div><div class="t"></div><div class="t" style="width:85%"></div><div class="t" style="width:70%"></div><span class="btn" style="justify-self:start;margin-top:8px">브랜드 자세히 →</span></div>
-    </div>
-  </section>
-
-  <section class="sec"><span class="n">5</span>
-    <div class="row" style="justify-content:space-between;margin-bottom:20px"><div class="label" style="margin:0">News · 하이트진로 소식</div><span style="font-size:12px">전체보기 →</span></div>
-    <div class="g3 scroll-x">
-      <div class="card"><div class="box x img">썸네일</div><div class="t" style="width:30%"></div><div class="h"></div><div class="t" style="width:40%"></div></div>
-      <div class="card"><div class="box x img">썸네일</div><div class="t" style="width:30%"></div><div class="h"></div><div class="t" style="width:40%"></div></div>
-      <div class="card"><div class="box x img">썸네일</div><div class="t" style="width:30%"></div><div class="h"></div><div class="t" style="width:40%"></div></div>
+  <section class="sec"><span class="n">3</span>
+    <div class="label">Hot Click</div>
+    <div class="bento">
+      <div class="box x big">메인 캠페인 · 광고 영상</div>
+      <div class="box x">신제품</div>
+      <div class="box x">보도자료</div>
+      <div class="box x">ESG · 사회공헌</div>
+      <div class="box x">채용</div>
     </div>
   </section>
 
-  <section class="sec" style="background:#dfe4ea"><span class="n">6</span>
-    <div class="label" style="text-align:center">By the Numbers</div>
-    <div class="g4">
-      <div class="stat"><div class="box num">100</div><div class="t" style="width:60px"></div></div>
-      <div class="stat"><div class="box num">1위</div><div class="t" style="width:60px"></div></div>
-      <div class="stat"><div class="box num">80+</div><div class="t" style="width:60px"></div></div>
-      <div class="stat"><div class="box num">99%</div><div class="t" style="width:60px"></div></div>
-    </div>
+  <section class="sec sns"><span class="n">4</span>
+    <div class="row" style="justify-content:space-between;margin-bottom:20px"><div class="label" style="margin:0">Social</div><span style="font-size:12px">Instagram · YouTube · Blog</span></div>
+    <div class="g4"><div class="box x img">post</div><div class="box x img">post</div><div class="box x img">post</div><div class="box x img">post</div></div>
   </section>
 
-  <section class="sec"><span class="n">7</span>
-    <div class="label">Company</div>
-    <div class="g3">
-      <div class="box" style="height:170px;align-content:center;gap:8px">회사소개<br>개요 · 연혁</div>
-      <div class="box" style="height:170px">지속가능경영<br>ESG · 사회공헌</div>
-      <div class="box" style="height:170px">인재채용<br>인재상 · 채용절차</div>
-    </div>
-  </section>
-
-  <section class="sec sns"><span class="n">8</span>
-    <div class="row" style="justify-content:space-between;margin-bottom:20px"><div class="label" style="margin:0">Social · @hitejinro</div><span style="font-size:12px">Instagram · YouTube</span></div>
-    <div class="g4"><div class="box x img">post</div><div class="box x img">post</div><div class="box x img">post</div><div class="box x img">video</div></div>
-  </section>
-
-  <footer class="ft"><span class="n">9</span>
-    <div style="display:grid;gap:10px"><div class="box" style="width:110px;height:26px">LOGO</div><div class="t" style="width:70%"></div><div class="t" style="width:55%"></div><div class="row" style="font-size:12px;gap:16px;margin-top:6px"><b>개인정보처리방침</b><span>이용약관</span><a class="v1link">v1(이전 버전) 보기</a></div></div>
-    <div style="display:grid;gap:10px;align-content:start"><div class="box" style="height:36px">패밀리사이트 ▾</div><div class="row"><div class="box" style="width:32px;height:32px;border-radius:50%">IG</div><div class="box" style="width:32px;height:32px;border-radius:50%">YT</div><div class="box" style="width:32px;height:32px;border-radius:50%">FB</div></div></div>
+  <footer class="ft"><span class="n">5</span>
+    <div style="display:grid;gap:10px"><div class="box" style="width:110px;height:26px">LOGO</div><div class="t" style="width:70%"></div><div class="t" style="width:55%"></div><div class="row" style="font-size:12px;gap:16px;margin-top:6px;flex-wrap:wrap"><b>개인정보처리방침</b><span>이메일무단수집거부</span><a class="v1link">v1(이전 버전) 보기</a></div></div>
+    <div style="display:grid;gap:10px;align-content:start"><div class="box" style="height:36px">패밀리사이트 ▾</div><div class="box" style="height:36px">SNS ▾</div></div>
   </footer>
 </div></div>
 
 <aside class="notes">
   <h2>화면 설명</h2>
   <ol>
-    <li><span class="n">1</span><div><b>헤더</b>글래스(blur) 고정 헤더. 스크롤 내리면 숨고 올리면 다시 나타남. 유틸: 검색, KO/EN, v1 보기. 모바일은 햄버거 → 전체화면 드로어</div></li>
-    <li><span class="n">2</span><div><b>메가메뉴</b>GNB에 호버·포커스하면 6개 메뉴의 하위 항목이 한 번에 펼쳐짐. v1 문제점(얇은 폰트, 호버 영역 오작동) 개선. 키보드(Tab/Esc)로도 조작 가능</div></li>
-    <li><span class="n">3</span><div><b>히어로</b>캐치프레이즈 + CTA 2개(제품, 광고 영상 모달). 브랜드 3종을 자동 슬라이드(인디케이터, 일시정지 가능). 오브·버블 모션은 reduced-motion일 때 정지</div></li>
-    <li><span class="n">4</span><div><b>대표 브랜드</b>탭으로 브랜드 전환. 이미지 → 제목 → 설명 → 버튼 순으로 등장(v1 스토리보드 계승). 탭 클릭 시 브랜드 상세(/products/[brand])로 이동</div></li>
-    <li><span class="n">5</span><div><b>소식</b>최신 뉴스 3건(정적 콘텐츠에서 최신순). 모바일은 가로 스와이프</div></li>
-    <li><span class="n">6</span><div><b>수치</b>화면에 들어오면 숫자 카운트업(v1 기능 계승)</div></li>
-    <li><span class="n">7</span><div><b>기업 영역 바로가기</b>글래스 카드 3개, 호버 시 살짝 떠오름</div></li>
-    <li><span class="n">8</span><div><b>SNS</b>인스타·유튜브 썸네일 그리드(정적 데이터, 외부 링크)</div></li>
-    <li><span class="n">9</span><div><b>푸터</b>회사 정보, 정책 링크, v1 보기 링크, 패밀리사이트 셀렉트, SNS 아이콘</div></li>
+    <li><span class="n">0</span><div><b>연령 확인</b>첫 방문 시 만 19세 이상 확인 모달(주류 사이트 필수). 확인하면 기억해서 다시 묻지 않음. 상단 "연령 확인 보기" 버튼으로 미리보기</div></li>
+    <li><span class="n">1</span><div><b>헤더</b>로고 · GNB 6개 · 검색 · KO/EN. 호버하면 메가메뉴. 모바일은 햄버거 → 전체화면 메뉴</div></li>
+    <li><span class="n">2</span><div><b>브랜드 히어로</b>실제 사이트의 "브랜드 이미지 목록"을 히어로로 합침. 썸네일을 누르면 브랜드 비주얼·카피 전환, 자동 재생 + 일시정지</div></li>
+    <li><span class="n">3</span><div><b>HOT CLICK</b>실제 사이트의 9개 배너를 5개로 줄인 벤토 그리드. 캠페인·신제품·보도자료·ESG·채용 (정적 데이터로 교체 쉬움)</div></li>
+    <li><span class="n">4</span><div><b>SNS</b>게시물 4개 (실제 사이트 9개에서 축소)</div></li>
+    <li><span class="n">5</span><div><b>푸터</b>회사 정보, 정책 링크, v1 보기, 패밀리사이트·SNS 셀렉트</div></li>
   </ol>
+  <p class="ref"><b>참고:</b> 실제 hitejinro.com 메인은 헤더 → 브랜드 목록 → HOT CLICK → SNS → 푸터 + 연령 확인 구조. 이 흐름을 따르고, 이전 시안의 수치·기업 카드·별도 뉴스 섹션은 뺐어요.</p>
 </aside>
 </div>
 
 <script>
-const f=document.getElementById('frame'),pc=document.getElementById('pc'),mo=document.getElementById('mo');
+const f=document.getElementById('frame'),pc=document.getElementById('pc'),mo=document.getElementById('mo'),g=document.getElementById('gate'),gb=document.getElementById('gateBtn');
 function set(m){f.classList.toggle('mobile',m);pc.setAttribute('aria-pressed',!m);mo.setAttribute('aria-pressed',m);}
 pc.onclick=()=>set(false);mo.onclick=()=>set(true);
+gb.onclick=()=>{g.hidden=!g.hidden;gb.setAttribute('aria-pressed',!g.hidden);};
+g.onclick=()=>{g.hidden=true;gb.setAttribute('aria-pressed','false');};
 </script>
 </body>
 </html>
