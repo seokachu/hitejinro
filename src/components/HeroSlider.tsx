@@ -10,7 +10,8 @@ import VideoButton from './VideoButton';
 // 결정적(deterministic) 거품 배치 — SSR/CSR 동일
 const BUBBLES = Array.from({ length: 16 }, (_, i) => {
   const r = (n: number) => ((Math.sin(i * 97.3 + n * 13.7) + 1) / 2) % 1;
-  return { size: 6 + r(1) * 22, left: r(2) * 100, dur: 9 + r(3) * 10, delay: -r(4) * 15 };
+  const f = (v: number) => Math.round(v * 10) / 10; // 서버/브라우저 부동소수 차이로 인한 hydration 불일치 방지
+  return { size: f(6 + r(1) * 22), left: f(r(2) * 100), dur: f(9 + r(3) * 10), delay: f(-r(4) * 15) };
 });
 
 export default function HeroSlider({ lang }: { lang: Lang }) {
