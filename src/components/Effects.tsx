@@ -15,10 +15,14 @@ export function Reveal() {
         }),
       { threshold: 0.12 },
     );
+    // 이 effect 실행 단위로만 관찰 여부를 기록 (StrictMode 이중 실행에도 안전)
+    const seen = new WeakSet<Element>();
     const scan = () => {
-      document.querySelectorAll<HTMLElement>('.reveal:not([data-rv]),.year:not([data-rv])').forEach((el, i) => {
-        el.dataset.rv = '1';
-        el.style.transitionDelay = (i % 4) * 80 + 'ms';
+      let i = 0;
+      document.querySelectorAll<HTMLElement>('.reveal:not(.in),.year:not(.in)').forEach((el) => {
+        if (seen.has(el)) return;
+        seen.add(el);
+        el.style.transitionDelay = (i++ % 4) * 80 + 'ms';
         io.observe(el);
       });
     };
